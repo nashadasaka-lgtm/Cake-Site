@@ -117,11 +117,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .xmas-head h2 { font-size: clamp(2.5rem, 6vw, 4rem); }
 .xmas-head p:not(.eyebrow) { color: var(--muted); max-width: 52ch; }
 .xmas-head .eyebrow em { margin: 0 6px; }
-.xmas-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
-.xmas-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.xmas-pics img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.xmas-pics img:last-child { margin-top: 48px; }
-.xmas-video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--latte-soft); }
+.xmas-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; justify-content: center; }
+.xmas-media { min-width: 0; }
+.xmas-video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: var(--latte-soft); }
+.xmas-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+.xmas-gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+@media (max-width: 820px) { .xmas-grid { grid-template-columns: 1fr; } .xmas-media { max-width: 440px; width: 100%; justify-self: center; } }
+@media (max-width: 560px) { .xmas-gallery { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .xmas-video { animation: none; } }
 .xmas-info { display: grid; gap: 22px; min-width: 0; }
 .xmas .eyebrow em { font-style: normal; color: #D9A3AE; }
@@ -391,9 +393,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <p>Hand-piped in festive red, cream and green, finished with berries, pine cones, leaves and gold details.</p>
       </header>
       <div class="xmas-grid">
-        <div class="xmas-pics">
+        <div class="xmas-media">
           <video class="xmas-video" src="assets/cakes/christmas-cupcakes.mp4" poster="assets/cakes/christmas-cupcakes-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of a box of Christmas cupcakes piped in red, cream and green"></video>
-          <img src="assets/cakes/christmas-cupcakes-close.jpg" alt="Close-up of Christmas cupcakes with red and cream swirls, berries, pine cones and gold pearls" loading="lazy">
         </div>
         <div class="xmas-info">
           <div class="xmas-boxes">
@@ -405,6 +406,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           <a class="btn btn--solid" id="xmasBtn" href="/christmas-order">Order now <svg class="arr"><use href="#arr"/></svg></a>
           <p class="xmas-note" id="xmasNote">Collection only, on 23rd or 24th December, 12pm to 2pm or 6pm to 7pm. Full payment secures your box.</p>
         </div>
+      </div>
+      <div class="xmas-gallery">
+        <img src="assets/cakes/christmas-cupcakes-close.jpg" alt="Close-up of Christmas cupcakes with red and cream swirls, berries, pine cones and gold pearls" loading="lazy">
+        <img src="assets/cakes/christmas-cupcakes-angle.jpg" alt="Christmas cupcakes with gold berries, holly leaves, a red apple and pine cones" loading="lazy">
+        <img src="assets/cakes/christmas-cupcakes-detail.jpg" alt="Christmas cupcakes up close with pine sprigs, berries, acorns and gold pearls" loading="lazy">
       </div>
     </div>
   </section>
