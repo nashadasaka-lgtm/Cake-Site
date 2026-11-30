@@ -74,6 +74,11 @@ label > input, label > select, label > textarea, label > .hint, .label > input, 
 .deco.bow { width: 26px; height: 16px; }
 .deco.ball { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--c); box-shadow: inset -3px -3px 6px rgba(0,0,0,.18); }
 .deco.flower { width: 20px; height: 20px; }
+.cake-wrap { position: relative; }
+.side-cups { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
+.side-cups .cup.side-cup { width: 26px; }
+.side-cups .cup.side-cup .swirl { width: 30px; height: 18px; }
+.side-cups .cup.side-cup .case { width: 24px; height: 15px; }
 .deco-layer { position: absolute; inset: 0; pointer-events: none; }
 .deliv-note { border-left: 2px solid var(--latte); background: rgba(204,179,149,.08); padding: 14px 16px; display: grid; gap: 4px; }
 .deliv-note b { font-weight: 400; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--latte); }
@@ -300,6 +305,8 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <label class="addon"><input type="checkbox" name="Add-on: Bows" data-price="3" data-key="bows" value="Yes, bows (+£3)"><span class="ad-name">Bows</span><span class="ad-price">+&pound;3</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cake balls" data-price="10" data-key="balls" value="Yes, cake balls (+£10)"><span class="ad-name">Cake balls</span><span class="ad-price">+&pound;10</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Flowers" data-price="8" data-key="flowers" value="Yes, flowers (+£8)"><span class="ad-name">Flowers</span><span class="ad-price">+&pound;8</span></label>
+          <label class="addon"><input type="checkbox" name="Add-on: Cupcakes" data-price="20" data-key="cups6" data-group="cups" value="Yes, a box of 6 cupcakes (+£20)"><span class="ad-name">Box of 6 cupcakes</span><span class="ad-price">+&pound;20</span></label>
+          <label class="addon"><input type="checkbox" name="Add-on: Cupcakes " data-price="35" data-key="cups12" data-group="cups" value="Yes, a box of 12 cupcakes (+£35)"><span class="ad-name">Box of 12 cupcakes</span><span class="ad-price">+&pound;35</span></label>
         </div>
       </div>
       <label class="check"><input type="checkbox" name="Own toppers" value="Yes, I'll supply my own toppers or decorations"> I'd like to supply my own toppers or decorations</label>
@@ -350,6 +357,15 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     const none = e.target.checked, ig = $("#insta");
     ig.required = !none; ig.disabled = none; if (none) ig.value = "";
     ig.closest("label").style.opacity = none ? ".45" : "";
+  });
+
+  // Cupcake add-on: one box at a time, and not when the order is already cupcakes
+  document.querySelectorAll('#addons input[data-group="cups"]').forEach((cb) => cb.addEventListener("change", () => {
+    if (cb.checked) document.querySelectorAll('#addons input[data-group="cups"]').forEach((o) => { if (o !== cb) o.checked = false; });
+  }));
+  $("#what").addEventListener("change", () => {
+    const cupsOnly = /cupcake/i.test($("#what").value);
+    document.querySelectorAll('#addons input[data-group="cups"]').forEach((cb) => { cb.disabled = cupsOnly; if (cupsOnly) cb.checked = false; cb.closest("label").style.opacity = cupsOnly ? ".4" : ""; });
   });
 
   // Christmas boxes: only vanilla, cookies and cream or red velvet (no extra cost)
@@ -443,6 +459,13 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     return out.join("");
   }
 
+  function sideCups(cols, ac) {
+    const k = addonKeys(), n = k.includes("cups12") ? 5 : k.includes("cups6") ? 3 : 0;
+    if (!n) return "";
+    let h = ""; for (let i = 0; i < n; i++) { const c = cols[i % Math.max(cols.length, 1)] || "#FFF8EC"; h += `<div class="cup side-cup" style="--bc:${c};--ac:${ac}"><span class="swirl"></span><span class="case"></span></div>`; }
+    return `<div class="side-cups">${h}</div>`;
+  }
+
   function drawCake() {
     const size = pickSize($("#what").value), flav = pickFlav($("#flavour").value);
     let cols = findColours(colIn.value), tcol = findColours($("#textColour").value)[0];
@@ -469,7 +492,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           ${msg ? `<span class="words" style="font-size:${fs}px">${escapeHtml(msg)}</span>` : ""}
           <span class="deco-layer">${decorations(s, cols)}</span>
         </div>
-        <div class="plate" style="width:${s.w + 48}px"></div>`;
+        <div class="plate" style="width:${s.w + 48}px"></div>${sideCups(cols, ac)}`;
     }
     const shape = (size ? size.k : "") + "|" + (flav ? flav[0] : "") + "|" + acrylic + "|" + addonKeys().join(",");
     wrap.innerHTML = html;
