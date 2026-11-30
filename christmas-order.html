@@ -215,7 +215,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
         <div class="cards" role="radiogroup" aria-label="Flavour">
           <label class="card"><input type="radio" name="Flavour" value="Vanilla" required><b>Vanilla</b></label>
           <label class="card"><input type="radio" name="Flavour" value="Cookies and cream"><b>Cookies &amp; cream</b></label>
-          <label class="card"><input type="radio" name="Flavour" value="Red velvet"><b>Red velvet</b></label>
+          <label class="card"><input type="radio" name="Flavour" value="Red velvet (+£5)" data-extra="5"><b>Red velvet</b><span>+&pound;5</span></label>
         </div>
       </div>
       <div class="total" aria-live="polite"><span>Total</span><b id="total">&mdash;</b></div>
@@ -229,8 +229,8 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <label class="card"><input type="radio" name="Collection day" value="Thursday 24th December"><b>Thu 24th</b><span>December</span></label>
         </div>
       </div>
-      <label for="time">Collection time <span class="req">*</span><select id="time" name="Collection time" required><option value="">Choose a time</option><option>9:00am</option><option>9:15am</option><option>9:30am</option><option>9:45am</option><option>10:00am</option><option>10:15am</option><option>10:30am</option><option>10:45am</option><option>11:00am</option><option>11:15am</option><option>11:30am</option><option>11:45am</option><option>12:00pm</option><option>12:15pm</option><option>12:30pm</option><option>12:45pm</option><option>1:00pm</option><option>1:15pm</option><option>1:30pm</option><option>1:45pm</option><option>2:00pm</option><option>2:15pm</option><option>2:30pm</option><option>2:45pm</option><option>3:00pm</option><option>3:15pm</option><option>3:30pm</option><option>3:45pm</option><option>4:00pm</option><option>4:15pm</option><option>4:30pm</option><option>4:45pm</option><option>5:00pm</option><option>5:15pm</option><option>5:30pm</option><option>5:45pm</option><option>6:00pm</option><option>6:15pm</option><option>6:30pm</option><option>6:45pm</option><option>7:00pm</option></select></label>
-      <p class="hint" style="margin:0">Collection only. No delivery for Christmas boxes.</p>
+      <label for="time">Collection time <span class="req">*</span><select id="time" name="Collection time" required><option value="">Choose a time</option><optgroup label="Afternoon, 12pm to 2pm"><option>12:00pm</option><option>12:15pm</option><option>12:30pm</option><option>12:45pm</option><option>1:00pm</option><option>1:15pm</option><option>1:30pm</option><option>1:45pm</option><option>2:00pm</option></optgroup><optgroup label="Evening, 6pm to 7pm"><option>6:00pm</option><option>6:15pm</option><option>6:30pm</option><option>6:45pm</option><option>7:00pm</option></optgroup></select></label>
+      <p class="hint" style="margin:0">Collection only, between 12pm and 2pm or 6pm and 7pm. No delivery for Christmas boxes.</p>
     </fieldset>
 
     <fieldset>
@@ -263,7 +263,8 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
 
   // Total
   const box = () => form.querySelector('input[name="Box"]:checked');
-  form.addEventListener("change", () => { const b = box(); $("#total").textContent = b ? "£" + b.dataset.price : "—"; });
+  const totalNow = () => { const b = box(); if (!b) return null; const f = form.querySelector('input[name="Flavour"]:checked'); return +b.dataset.price + (f && f.dataset.extra ? +f.dataset.extra : 0); };
+  form.addEventListener("change", () => { const t = totalNow(); $("#total").textContent = t == null ? "—" : "£" + t; });
 
   // No Instagram
   $("#noInsta").addEventListener("change", (e) => { const ig = $("#insta"); ig.required = !e.target.checked; ig.disabled = e.target.checked; if (e.target.checked) ig.value = ""; ig.closest("label").style.opacity = e.target.checked ? ".45" : ""; });
@@ -274,7 +275,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
   form.addEventListener("input", save); form.addEventListener("change", save);
   function save() { const d = {}; fields().forEach((el) => { if (el.type === "radio") { if (el.checked) d[el.name] = el.value; } else if (el.type === "checkbox") d[el.name] = el.checked; else d[el.name] = el.value; }); store.set("nj-xmas-draft", d); }
   const saved = store.get("nj-xmas-draft");
-  if (saved) { fields().forEach((el) => { const v = saved[el.name]; if (v === undefined) return; if (el.type === "radio") el.checked = el.value === v; else if (el.type === "checkbox") el.checked = !!v; else el.value = v; }); $("#noInsta").dispatchEvent(new Event("change")); form.dispatchEvent(new Event("change")); }
+  if (saved) { fields().forEach((el) => { const v = saved[el.name]; if (v === undefined) return; if (el.type === "radio") el.checked = el.value === v; else if (el.type === "checkbox") el.checked = !!v; else el.value = v; }); if (![...$("#time").options].some((o) => o.value === $("#time").value)) $("#time").value = ""; $("#noInsta").dispatchEvent(new Event("change")); form.dispatchEvent(new Event("change")); }
 
   // Send
   const ENDPOINT = "https://formsubmit.co/ajax/njcakeacademy@outlook.com";
@@ -294,7 +295,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     const fd = new FormData();
     fields().forEach((el) => { if (el.disabled) return; if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return; fd.append(el.name.trim(), el.value); });
     const b = box(), day = form.querySelector('input[name="Collection day"]:checked').value;
-    fd.append("Total", "£" + b.dataset.price + " (to pay in full)");
+    fd.append("Total", "£" + totalNow() + " (to pay in full)");
     fd.append("_subject", `New Christmas cupcake order: ${$("#name").value.trim()}, ${b.value.split(" (")[0]}, ${day.split(" ")[1]} Dec`);
     fd.append("_template", "table"); fd.append("_captcha", "false");
     fd.append("_autoresponse", "Thank you for your Christmas cupcake order! I'll message you shortly with payment details. Your box is secured once paid in full. Collection only, on 23rd or 24th December. Nashada, Cakes by Nashada Jones");
@@ -311,7 +312,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     }
     clearTimeout(slow); $("#sendNote").hidden = true;
     if (ok) {
-      store.set("nj-order-summary", { name: $("#name").value.trim().split(/\s+/)[0], occasion: "Christmas cupcakes", size: b.value, flavour: form.querySelector('input[name="Flavour"]:checked').value, date: "", msg: "", colours: "", price: "£" + b.dataset.price + ", collection " + day + " at " + $("#time").value });
+      store.set("nj-order-summary", { name: $("#name").value.trim().split(/\s+/)[0], occasion: "Christmas cupcakes", size: b.value, flavour: form.querySelector('input[name="Flavour"]:checked').value, date: "", msg: "", colours: "", price: "£" + totalNow() + ", collection " + day + " at " + $("#time").value });
       store.del("nj-xmas-draft"); location.href = "/thanks"; return;
     }
     btn.disabled = false; btn.textContent = "Try sending again";
