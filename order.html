@@ -389,6 +389,8 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     const xn = $("#xmasPayNote"); if (xn) xn.hidden = !xm;
   }
   $("#what").addEventListener("change", xmasFlavours);
+  // Old Christmas links now go to the Christmas order form
+  if (location.hash === "#christmas" && location.protocol.startsWith("http")) location.replace("/christmas-order");
   // Coming from the Christmas section: /order#christmas
   if (location.hash === "#christmas" && xmasLive()) {
     $("#what").value = "Christmas cupcakes, box of 12, £40"; $("#occasion").value = "Christmas";

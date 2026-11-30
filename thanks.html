@@ -42,7 +42,7 @@
   if (s) {
     if (s.name) document.getElementById("title").innerHTML = `Thank you, ${esc(s.name)}! Your enquiry is <em>sent.</em>`;
     const fmt = (iso) => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); };
-    const rows = [["Occasion", s.occasion], ["Date", fmt(s.date)], ["Cake", s.size], ["Flavour", s.flavour], ["Colours", s.colours], ["On the cake", s.msg], ["Price guide", s.price]].filter((r) => r[1]);
+    const rows = [["Occasion", s.occasion], ["Date", fmt(s.date)], ["Cake", s.size], ["Flavour", s.flavour], ["Colours", s.colours], ["On the cake", s.msg], [s.occasion === "Christmas cupcakes" ? "Total & collection" : "Price guide", s.price]].filter((r) => r[1]);
     const box = document.getElementById("summary");
     box.insertAdjacentHTML("beforeend", rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(""));
     box.hidden = !rows.length;
