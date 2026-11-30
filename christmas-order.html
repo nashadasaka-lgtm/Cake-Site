@@ -167,7 +167,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
 /* Christmas touches */
 .xhero { position: relative; isolation: isolate; }
 .xhero::before { content: ""; position: absolute; inset: -40px -20px 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 40%, rgba(126,38,56,.45), transparent 75%); }
-.xpic { width: 100%; max-width: 520px; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 8px; }
+.xpic { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 8px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; flex: 0 0 100%; }
 .card { position: relative; display: grid; gap: 2px; justify-items: center; text-align: center; border: 1px solid var(--line); padding: 16px 10px; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--text); }
 .card input { position: absolute; opacity: 0; pointer-events: none; }
@@ -194,7 +194,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
   <section class="intro xhero">
     <p class="eyebrow">&#10052; The Christmas collection &#10052;</p>
     <h1>Christmas <em>cupcakes</em></h1>
-    <img class="xpic" src="assets/cakes/christmas-cupcakes-close.jpg" alt="Christmas cupcakes with red and cream swirls, berries, pine cones and gold pearls">
+    <video class="xpic" src="assets/cakes/christmas-cupcakes.mp4" poster="assets/cakes/christmas-cupcakes-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of Christmas cupcakes in their box"></video>
     <div class="notes"><span>Order by 18th December</span><span>Collection only, 23rd or 24th December</span><span>Paid in full to secure your box</span></div>
   </section>
 
@@ -320,5 +320,14 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
   });
   addEventListener("pageshow", () => { btn.disabled = false; btn.textContent = "Send my order"; });
 </script>
+<script>
+  // Make sure the Christmas video plays (some phones need a nudge)
+  document.querySelectorAll("video[autoplay]").forEach((v) => {
+    v.muted = true;
+    const go = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? go() : v.pause()), { threshold: .2 }).observe(v); else go();
+  });
+</script>
+
 </body>
 </html>

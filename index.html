@@ -121,6 +121,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .xmas-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .xmas-pics img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .xmas-pics img:last-child { margin-top: 48px; }
+.xmas-video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--latte-soft); }
+@media (prefers-reduced-motion: reduce) { .xmas-video { animation: none; } }
 .xmas-info { display: grid; gap: 22px; min-width: 0; }
 .xmas .eyebrow em { font-style: normal; color: #D9A3AE; }
 .xmas-boxes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
@@ -390,7 +392,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       </header>
       <div class="xmas-grid">
         <div class="xmas-pics">
-          <img src="assets/cakes/christmas-cupcakes-1.jpg" alt="Box of Christmas cupcakes piped in red, cream and green with berries, pine cones and gold pearls" loading="lazy">
+          <video class="xmas-video" src="assets/cakes/christmas-cupcakes.mp4" poster="assets/cakes/christmas-cupcakes-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of a box of Christmas cupcakes piped in red, cream and green"></video>
           <img src="assets/cakes/christmas-cupcakes-close.jpg" alt="Close-up of Christmas cupcakes with red and cream swirls, berries, pine cones and gold pearls" loading="lazy">
         </div>
         <div class="xmas-info">
@@ -834,5 +836,14 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   requestAnimationFrame(tick);
 })();
 </script>
+<script>
+  // Make sure the Christmas video plays (some phones need a nudge)
+  document.querySelectorAll("video[autoplay]").forEach((v) => {
+    v.muted = true;
+    const go = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? go() : v.pause()), { threshold: .2 }).observe(v); else go();
+  });
+</script>
+
 </body>
 </html>
