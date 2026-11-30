@@ -398,9 +398,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
             <div class="xmas-box"><span>Box of 6</span><b>&pound;28</b></div>
             <div class="xmas-box"><span>Box of 12</span><b>&pound;40</b></div>
           </div>
-          <div class="xmas-boxes xmas-dates"><div class="xmas-box"><span>Pre-order by</span><b>18 Dec</b></div><div class="xmas-box"><span>Collection only</span><b>23 &amp; 24 Dec</b></div></div>
+          <div class="xmas-boxes xmas-dates"><div class="xmas-box"><span>Order by</span><b>18 Dec</b></div><div class="xmas-box"><span>Collection only</span><b>23 &amp; 24 Dec</b></div></div>
           <div class="xmas-flav" aria-label="Flavours"><span>Vanilla</span><span>Cookies and cream</span><span>Red velvet</span></div>
-          <a class="btn btn--solid" id="xmasBtn" href="/order#christmas">Pre-order now <svg class="arr"><use href="#arr"/></svg></a>
+          <a class="btn btn--solid" id="xmasBtn" href="/order#christmas">Order now <svg class="arr"><use href="#arr"/></svg></a>
           <p class="xmas-note" id="xmasNote">Collection only, on 23rd or 24th December. Full payment secures your box.</p>
         </div>
       </div>
@@ -803,10 +803,10 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   if (now < open) {
     txt.textContent = "Christmas cupcakes: pre-orders open Monday 30th November";
     const b = document.getElementById("xmasBtn"); b.setAttribute("aria-disabled", "true"); b.removeAttribute("href"); b.firstChild.textContent = "Pre-orders open Monday 30 November ";
-  } else if (now < new Date(2026, 11, 19)) txt.textContent = "Christmas cupcakes: pre-order by 18th December";
+  } else if (now < new Date(2026, 11, 19)) txt.textContent = "Christmas cupcakes: order now, last orders 18th December";
   else {
-    txt.textContent = "Christmas pre-orders are now closed. Thank you!";
-    const b = document.getElementById("xmasBtn"); b.setAttribute("aria-disabled", "true"); b.removeAttribute("href"); b.firstChild.textContent = "Pre-orders now closed ";
+    txt.textContent = "Christmas orders are now closed. Thank you!";
+    const b = document.getElementById("xmasBtn"); b.setAttribute("aria-disabled", "true"); b.removeAttribute("href"); b.firstChild.textContent = "Orders now closed ";
   }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // Light snow: no glow effect, capped sharpness, fewer flakes, 30 frames a second, and it rests when the page is hidden
