@@ -170,10 +170,7 @@ textarea { min-height: 84px; resize: vertical; }
       <div class="items" id="items"></div>
       <button class="btn btn--line add-line" type="button" id="addLine">Add a line</button>
       <div class="sum"><span>Total</span><span id="sumTotal">&pound;0</span></div>
-      <div class="row2">
-        <label>50% deposit (&pound;)<input id="dep" type="number" min="0" step="0.01" inputmode="decimal"></label>
-        <label>Deposit due by<input id="depDue" type="date"></label>
-      </div>
+      <label>50% deposit (&pound;), due the day you send this<input id="dep" type="number" min="0" step="0.01" inputmode="decimal"></label>
       <p class="legend-note" id="depNote">The deposit is always 50% of the total, worked out for you.</p>
       <div class="dep-quick" id="depReset" hidden><button class="chip" type="button" data-pct="50">Go back to 50%</button></div>
       <label>Balance due by<input id="balDue" type="date"></label>
@@ -224,8 +221,8 @@ const PRICE_LIST = [
   { t: "6 inch themed cake", a: 125 }, { t: "8 inch themed cake", a: 145 },
   { t: "Box of 12 cupcakes", a: 35 }, { t: "Christmas cupcakes, box of 6", a: 28 }, { t: "Christmas cupcakes, box of 12", a: 40 }, { t: "Christmas red velvet", a: 5 }, { t: "Cookies and cream flavour", a: 3 }, { t: "Lemon flavour", a: 3 }, { t: "Biscoff flavour", a: 5 }, { t: "Red velvet flavour", a: 8 }, { t: "Acrylic topper", a: 10 }, { t: "Bows", a: 3 }, { t: "Cake balls", a: 10 }, { t: "Flowers", a: 8 }, { t: "Add-on: box of 6 cupcakes", a: 20 }, { t: "Add-on: box of 12 cupcakes", a: 35 }, { t: "Delivery", a: 0 }, { t: "Adding your own toppers", a: 0 }
 ];
-const XMAS_NOTE = "Full payment is needed to secure your Christmas box.\n\nCollection only, on 23rd or 24th December.\n\nThank you for choosing Cakes by Nashada Jones!";
-const DEFAULT_NOTE = "A 50% deposit is needed to secure your date.\n\nThe remaining balance is due 3 days before your cake date.\n\nThank you for choosing Cakes by Nashada Jones!";
+const XMAS_NOTE = "Full payment is due today to secure your Christmas box.\n\nCollection only, on 23rd or 24th December.\n\nThank you for choosing Cakes by Nashada Jones!";
+const DEFAULT_NOTE = "Your 50% deposit is due today to secure your date.\n\nThe remaining balance is due 3 days before your cake date.\n\nThank you for choosing Cakes by Nashada Jones!";
 
 const $ = (s) => document.querySelector(s);
 const store = {
@@ -247,13 +244,13 @@ const EXAMPLE = {
   e: { occ: "30th birthday", date: isoToday(24), time: "2pm", method: "collection", addr: "" },
   k: { title: "Cream bows, Still not thirty", size: "6 inch", flavour: "Vanilla with raspberry jam", design: "Cream buttercream with piped shells, black ribbon bows all around", msg: "Still not thirty" },
   items: [{ t: "6 inch cake", a: 85 }, { t: "Black ribbon bows", a: 10 }],
-  dep: "", depDue: isoToday(3), balDue: isoToday(17),
+  dep: "", balDue: isoToday(17),
   notes: DEFAULT_NOTE, example: true
 };
-const BLANK = () => ({ n: newNumber(), date: isoToday(), paid: "none", c: {}, e: { method: "collection" }, k: {}, items: [], dep: "", depDue: isoToday(3), balDue: "", notes: DEFAULT_NOTE });
+const BLANK = () => ({ n: newNumber(), date: isoToday(), paid: "none", c: {}, e: { method: "collection" }, k: {}, items: [], dep: "", balDue: "", notes: DEFAULT_NOTE });
 
 let items = [];
-const fields = { n: "n", date: "date", paid: "paid", cName: "c.name", cPhone: "c.phone", cEmail: "c.email", kTitle: "k.title", eOcc: "e.occ", kSize: "k.size", kFlavour: "k.flavour", kColour: "k.colour", kTextColour: "k.textColour", kAllergies: "k.allergies", kDesign: "k.design", kMsg: "k.msg", eDate: "e.date", eTime: "e.time", eAddr: "e.addr", dep: "dep", depDue: "depDue", balDue: "balDue", notes: "notes", bName: "bank.name", bSort: "bank.sort", bAcc: "bank.acc", bBank: "bank.bank" };
+const fields = { n: "n", date: "date", paid: "paid", cName: "c.name", cPhone: "c.phone", cEmail: "c.email", kTitle: "k.title", eOcc: "e.occ", kSize: "k.size", kFlavour: "k.flavour", kColour: "k.colour", kTextColour: "k.textColour", kAllergies: "k.allergies", kDesign: "k.design", kMsg: "k.msg", eDate: "e.date", eTime: "e.time", eAddr: "e.addr", dep: "dep", balDue: "balDue", notes: "notes", bName: "bank.name", bSort: "bank.sort", bAcc: "bank.acc", bBank: "bank.bank" };
 const getPath = (o, p) => p.split(".").reduce((x, k) => (x ? x[k] : undefined), o);
 
 function load(d) {

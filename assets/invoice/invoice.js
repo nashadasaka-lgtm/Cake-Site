@@ -21,7 +21,8 @@
   }
 
   // ---- Short links: details are packed into a list and compressed ----
-  const DEFAULT_NOTE = "A 50% deposit is needed to secure your date.\n\nThe remaining balance is due 3 days before your cake date.\n\nThank you for choosing Cakes by Nashada Jones!";
+  const DEFAULT_NOTE = "Your 50% deposit is due today to secure your date.\n\nThe remaining balance is due 3 days before your cake date.\n\nThank you for choosing Cakes by Nashada Jones!";
+  const OLD_NOTE_2 = "A 50% deposit is needed to secure your date.\n\nThe remaining balance is due 3 days before your cake date.\n\nThank you for choosing Cakes by Nashada Jones!";
   const OLD_NOTE = "A 50% deposit is needed to secure your date.\n\nThank you for choosing Cakes by Nashada Jones!";
   const PATHS = ["n", "date", "paid", "c.name", "c.phone", "c.email", "e.occ", "e.date", "e.time", "e.method", "e.addr",
     "k.title", "k.size", "k.flavour", "k.colour", "k.design", "k.msg", "k.textColour", "k.allergies",
@@ -48,7 +49,7 @@
     const d = {};
     PATHS.forEach((p, i) => {
       let v = arr[i];
-      if (p === "notes") v = (v === 1 || v === OLD_NOTE) ? DEFAULT_NOTE : v;
+      if (p === "notes") v = (v === 1 || v === OLD_NOTE || v === OLD_NOTE_2) ? DEFAULT_NOTE : v;
       else if (p === "paid") v = ["none", "deposit", "full"][v] || "none";
       else if (p === "e.method") v = v ? "delivery" : "collection";
       else if (p === "items") v = (v || []).map(([t, a]) => ({ t, a }));
@@ -84,6 +85,7 @@
   }
 
   function render(d, opts = {}) {
+    if (d.notes === OLD_NOTE || d.notes === OLD_NOTE_2) d = { ...d, notes: DEFAULT_NOTE };
     const { total, dep, bal, split } = totals(d);
     const paid = d.paid || "none";
     const first = (d.c?.name || "").trim().split(/\s+/)[0];
@@ -94,16 +96,16 @@
     let title, line, amt;
     if (isPaid) { title = "You're all paid. Thank you!"; line = "Nothing left to pay. See you on cake day!"; amt = money(total); }
     else if (split && paid === "deposit") { title = "Your date is booked!"; line = `Thank you for your deposit. The balance is due${d.balDue ? " by " + fmtDate(d.balDue) : " before cake day"}.`; amt = money(bal); }
-    else if (split) { title = "Secure your date"; line = `Pay your 50% deposit${d.depDue ? " by " + fmtDate(d.depDue) : ""} and your date is booked.`; amt = money(dep); }
-    else { title = "Secure your date"; line = `Payment due${d.balDue ? " by " + fmtDate(d.balDue) : " to book your date"}.`; amt = money(total); }
+    else if (split) { title = "Secure your date"; line = "Please pay your 50% deposit today to secure your date."; amt = money(dep); }
+    else { title = "Secure your date"; line = "Please pay in full today to secure your order."; amt = money(total); }
 
     const cakeDayText = d.e?.date ? (days > 1 ? `${days} days to go` : days === 1 ? "Tomorrow!" : days === 0 ? "Today!" : fmtShort(d.e.date)) : "Date to confirm";
     const steps = [{ t: "Enquiry", s: "Received", st: "done" }];
     if (split) {
-      steps.push({ t: "Deposit", s: paid !== "none" ? "Paid" : `${money(dep)}${d.depDue ? ", " + fmtShort(d.depDue) : ""}`, st: paid !== "none" ? "done" : "now" });
+      steps.push({ t: "Deposit", s: paid !== "none" ? "Paid" : `${money(dep)}, due today`, st: paid !== "none" ? "done" : "now" });
       steps.push({ t: "Balance", s: paid === "full" ? "Paid" : `${money(bal)}${d.balDue ? ", " + fmtShort(d.balDue) : ""}`, st: paid === "full" ? "done" : paid === "deposit" ? "now" : "" });
     } else {
-      steps.push({ t: "Payment", s: isPaid ? "Paid" : money(total), st: isPaid ? "done" : "now" });
+      steps.push({ t: "Payment", s: isPaid ? "Paid" : `${money(total)}, due today`, st: isPaid ? "done" : "now" });
     }
     steps.push({ t: "Cake day", s: cakeDayText, st: isPaid ? "now" : "" });
     const icon = (s, i) => s.st === "done" ? "&#10003;" : s.t === "Cake day" ? "&#127874;" : i + 1;
