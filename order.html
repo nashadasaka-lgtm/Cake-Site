@@ -80,6 +80,14 @@ label > input, label > select, label > textarea, label > .hint, .label > input, 
 .side-cups .cup.side-cup .swirl { width: 30px; height: 18px; }
 .side-cups .cup.side-cup .case { width: 24px; height: 15px; }
 .deco-layer { position: absolute; inset: 0; pointer-events: none; }
+.inspo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.inspo-slot { position: relative; display: block; aspect-ratio: 4 / 5; border: 1px dashed var(--latte); background: var(--field); cursor: pointer; overflow: hidden; padding: 0; }
+.inspo-slot input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; padding: 0; }
+.inspo-add { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--latte); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; pointer-events: none; text-align: center; }
+.inspo-add b { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; }
+.inspo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.inspo-slot.has { border-style: solid; }
+.inspo-x { position: absolute; top: 6px; right: 6px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(31,20,17,.85); color: var(--text); font-size: 1rem; line-height: 1; cursor: pointer; }
 .deliv-note { border-left: 2px solid var(--latte); background: rgba(204,179,149,.08); padding: 14px 16px; display: grid; gap: 4px; }
 .deliv-note b { font-weight: 400; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--latte); }
 .deliv-note p { margin: 0; font-size: .92rem; color: var(--text); }
@@ -286,6 +294,17 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     </aside>
 
     <fieldset>
+      <legend>Inspiration photos</legend>
+      <p class="hint" style="margin:0">Got a cake you love? Add up to 3 photos (screenshots from Instagram or Pinterest are perfect). Optional.</p>
+      <div class="inspo" id="inspo">
+        <label class="inspo-slot"><input type="file" name="Inspiration photo 1" accept="image/*" aria-label="Add inspiration photo 1"><span class="inspo-add"><b>+</b>Add photo</span></label>
+        <label class="inspo-slot"><input type="file" name="Inspiration photo 2" accept="image/*" aria-label="Add inspiration photo 2"><span class="inspo-add"><b>+</b>Add photo</span></label>
+        <label class="inspo-slot"><input type="file" name="Inspiration photo 3" accept="image/*" aria-label="Add inspiration photo 3"><span class="inspo-add"><b>+</b>Add photo</span></label>
+      </div>
+      <span class="hint">Got more? Send them to me on Instagram.</span>
+    </fieldset>
+
+    <fieldset>
       <legend>The design</legend>
       <label for="design">Design description <span class="req">*</span><textarea id="design" name="Design description" required placeholder="For example: pink with gold glitter, pretty piped borders"></textarea></label>
       <label for="colours">Colour scheme <span class="req">*</span><input id="colours" name="Colour scheme" required placeholder="e.g. Pink and gold"></label>
@@ -293,11 +312,6 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       <div class="row2">
         <label for="msg">Text on your cake <span class="opt">(optional)</span><input id="msg" name="Text on cake" placeholder="e.g. Happy 30th Ryan"></label>
         <label for="textColour">Text colour <span class="opt">(optional)</span><input id="textColour" name="Text colour" placeholder="e.g. Gold"></label>
-      </div>
-      <div class="label">Inspiration photos <span class="opt">(optional, up to 2, max 5MB each)</span>
-        <input type="file" name="Inspiration photo 1" accept="image/*" aria-label="Inspiration photo 1">
-        <input type="file" name="Inspiration photo 2" accept="image/*" aria-label="Inspiration photo 2">
-        <span class="hint">Got more? Send them to me on Instagram.</span>
       </div>
       <div class="label addons-wrap">Add-ons <span class="opt">(optional, tick any you'd like)</span>
         <div class="addons" id="addons">
@@ -403,9 +417,30 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     $("#postcodeWrap").hidden = !del; $("#postcode").required = del; $("#delivNote").hidden = !del;
   }));
 
-  // Photos: keep them under 5MB
-  document.querySelectorAll('input[type="file"]').forEach((f) => f.addEventListener("change", () => {
-    if (f.files[0] && f.files[0].size > 5 * 1024 * 1024) { f.value = ""; alertBox("That photo is too big. Please choose one under 5MB."); }
+  // Inspiration photos: preview, remove, and shrink big phone photos so they always send
+  const shrunk = new Map();
+  async function shrink(file) {
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", .82));
+      return blob && blob.size < file.size ? new File([blob], (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+    } catch (_) { return file; }
+  }
+  document.querySelectorAll(".inspo-slot input").forEach((f) => f.addEventListener("change", async () => {
+    const slot = f.closest(".inspo-slot");
+    slot.querySelectorAll("img,.inspo-x").forEach((n) => n.remove()); slot.classList.remove("has"); shrunk.delete(f.name);
+    const file = f.files && f.files[0]; if (!file) return;
+    if (!/^image\//.test(file.type) && !/\.(heic|heif|jpe?g|png|webp)$/i.test(file.name)) { f.value = ""; alertBox("Please choose a photo."); return; }
+    const img = document.createElement("img"); img.alt = ""; img.src = URL.createObjectURL(file); slot.appendChild(img); slot.classList.add("has");
+    const x = document.createElement("button"); x.type = "button"; x.className = "inspo-x"; x.setAttribute("aria-label", "Remove photo"); x.textContent = "×";
+    x.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); f.value = ""; f.dispatchEvent(new Event("change")); });
+    slot.appendChild(x);
+    const small = await shrink(file);
+    if (small.size > 8 * 1024 * 1024) { f.value = ""; f.dispatchEvent(new Event("change")); alertBox("That photo is too big to send. Please choose another or send it on Instagram."); return; }
+    shrunk.set(f.name, small);
   }));
   function alertBox(t) { const e = $("#formError"); e.textContent = t; e.hidden = false; }
 
@@ -586,7 +621,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     const name = $("#name").value.trim(), occ = $("#occasion").value, d = date.value;
     [...$("#orderForm").elements].forEach((el) => {
       if (!el.name || el.disabled || el.name === "_next" || el.name === "_subject") return;
-      if (el.type === "file") { if (withPhotos && el.files && el.files[0]) fd.append(el.name, el.files[0], el.files[0].name); return; }
+      if (el.type === "file") { if (withPhotos && el.files && el.files[0]) { const f = shrunk.get(el.name) || el.files[0]; fd.append(el.name, f, f.name); } return; }
       if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
       if (el.type === "submit") return;
       fd.append(el.name, el.value);
