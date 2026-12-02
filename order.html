@@ -73,6 +73,8 @@ label > input, label > select, label > textarea, label > .hint, .label > input, 
 .deco { position: absolute; pointer-events: none; }
 .deco.bow { width: 26px; height: 16px; }
 .deco.ball { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--c); box-shadow: inset -3px -3px 6px rgba(0,0,0,.18); }
+.deco.note { width: 30px; height: 19px; transform-origin: bottom center; }
+.deco.note svg { width: 100%; height: 100%; display: block; }
 .deco.flower { width: 20px; height: 20px; }
 .cake-wrap { position: relative; }
 .side-cups { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
@@ -319,6 +321,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <label class="addon"><input type="checkbox" name="Add-on: Bows" data-price="3" data-key="bows" value="Yes, bows (+£3)"><span class="ad-name">Bows</span><span class="ad-price">+&pound;3</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cake balls" data-price="10" data-key="balls" value="Yes, cake balls (+£10)"><span class="ad-name">Cake balls</span><span class="ad-price">+&pound;10</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Flowers" data-price="8" data-key="flowers" value="Yes, flowers (+£8)"><span class="ad-name">Flowers</span><span class="ad-price">+&pound;8</span></label>
+          <label class="addon"><input type="checkbox" name="Add-on: Edible money notes" data-price="6.50" data-key="money" value="Yes, edible money notes (+£6.50)"><span class="ad-name">Edible money notes</span><span class="ad-price">+&pound;6.50</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cupcakes" data-price="20" data-key="cups6" data-group="cups" value="Yes, a box of 6 cupcakes (+£20)"><span class="ad-name">Box of 6 cupcakes</span><span class="ad-price">+&pound;20</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cupcakes " data-price="35" data-key="cups12" data-group="cups" value="Yes, a box of 12 cupcakes (+£35)"><span class="ad-name">Box of 12 cupcakes</span><span class="ad-price">+&pound;35</span></label>
         </div>
@@ -491,6 +494,8 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     if (k.includes("bows")) [0.08, 0.5, 0.92].forEach((x) => out.push(`<span class="deco bow" style="left:calc(${x * 100}% - 13px);top:-2px">${bowSvg(acc === "#FFFDF8" ? "#C8323C" : acc)}</span>`));
     if (k.includes("balls")) [[-.06, 1, 18, acc], [.02, .96, 12, main], [.86, 1, 16, main], [.96, .97, 11, acc], [-.03, .86, 9, "#D4AF37"]].forEach(([x, y, r, c]) =>
       out.push(`<span class="deco ball" style="--c:${c};width:${r}px;height:${r}px;left:calc(${x * 100}% - ${r / 2}px);top:calc(${y * 100}% - ${r}px)"></span>`));
+    if (k.includes("money")) [[.80, -18, -16], [.87, -22, -2], [.94, -18, 12]].forEach(([x, y, r]) =>
+      out.push(`<span class="deco note" style="left:calc(${x * 100}% - 13px);top:${y}px;transform:rotate(${r}deg)"><svg viewBox="0 0 26 16"><rect x=".5" y=".5" width="25" height="15" rx="1.5" fill="#B9D7B0" stroke="#6E9E6E"/><circle cx="13" cy="8" r="3.6" fill="none" stroke="#5B8A5B"/><text x="13" y="10.2" font-size="6" text-anchor="middle" fill="#3F6B3F" font-family="serif">£</text></svg></span>`));
     if (k.includes("flowers")) [[.18, -.12], [.3, -.16], [.72, -.14], [.82, -.1]].forEach(([x, y], n) =>
       out.push(`<span class="deco flower" style="left:calc(${x * 100}% - 10px);top:${y * s.h}px">${flowerSvg(n % 2 ? "#F2B8C6" : "#FFFDF8")}</span>`));
     return out.join("");
@@ -548,11 +553,13 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       if (acrylic && !size.cups) { total += 10; lines.push("Acrylic topper +£10"); }
       document.querySelectorAll('#addons input[data-key]:checked').forEach((i) => { total += +i.dataset.price; lines.push(`${i.parentElement.querySelector(".ad-name").textContent} +£${i.dataset.price}`); });
       if (delivery) lines.push("+ delivery, quoted separately");
-      big = `<small>from</small>£${total}`;
+      total = Math.round(total * 100) / 100; const tt = Number.isInteger(total) ? total : total.toFixed(2);
+      big = `<small>from</small>£${tt}`;
     }
     $("#priceBig").innerHTML = big; $("#priceLines").innerHTML = lines.map((l) => `<span>${escapeHtml(l)}</span>`).join("");
-    $("#barBig").innerHTML = total == null ? big : `from £${total}`; $("#barLines").textContent = lines.join(" · ");
-    $("#priceField").value = total == null ? big.replace(/<[^>]+>/g, "") : `from £${total} (${lines.join(", ")})`;
+    const tf = total == null ? "" : (Number.isInteger(total) ? total : total.toFixed(2));
+    $("#barBig").innerHTML = total == null ? big : `from £${tf}`; $("#barLines").textContent = lines.join(" · ");
+    $("#priceField").value = total == null ? big.replace(/<[^>]+>/g, "") : `from £${tf} (${lines.join(", ")})`;
     if (total !== lastPrice) { const pb = $("#priceBox"); pb.classList.remove("pop"); void pb.offsetWidth; pb.classList.add("pop"); lastPrice = total; }
   }
 
