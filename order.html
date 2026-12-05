@@ -120,6 +120,10 @@ label > input, label > select, label > textarea, label > .hint, .label > input, 
 .topper.acrylic .sign { background: linear-gradient(135deg, #F4D27A, #C99A2E 45%, #F7E08F 60%, #B8862A); color: #3A2410; font-weight: 500; }
 .topper .sticks { display: flex; gap: 26px; }
 .topper .sticks i { width: 2px; height: 16px; background: #E9DCC8; }
+.topper .sign { text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 1px rgba(0,0,0,.55); }
+.topper.acrylic .sign { text-shadow: 0 0 2px rgba(58,36,16,.9), 0 0 1px rgba(0,0,0,.6); }
+.topper.glitter .sign { background: radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1.5px) 0 0 / 7px 7px, radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1.5px) 0 0 / 9px 9px, #EFE3D2; }
+.topper.mirror .sign { background: linear-gradient(135deg, #F7F7F7, #BFC3C8 45%, #FFFFFF 55%, #A9AEB4); }
 .topper.acrylic .sticks i { background: #D4AF37; }
 .candle { width: 7px; height: 22px; margin-bottom: 7px; background: repeating-linear-gradient(-45deg, var(--latte) 0 4px, #fff 4px 7px); border-radius: 2px; position: relative; }
 .candle::after { content: ""; position: absolute; left: 50%; top: -13px; width: 10px; height: 13px; margin-left: -5px; background: radial-gradient(ellipse at 50% 70%, #FFF3C4 0 30%, #F2B14C 55%, transparent 72%); border-radius: 50%; animation: flick 1.2s ease-in-out infinite alternate; transform-origin: 50% 100%; }
@@ -247,7 +251,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     <fieldset>
       <legend>Your cake</legend>
       <label for="what">Cake size <span class="req">*</span>
-        <span class="hint">These are starting prices. All cakes include a buttercream finish in your chosen colour and a personalised topper. Want an acrylic topper instead? That's an extra &pound;10.</span>
+        <span class="hint">These are starting prices. All cakes include a buttercream finish in your chosen colour and a personalised topper on glitter or mirror card. Acrylic toppers are an extra &pound;10. No handwritten text on cakes.</span>
         <select id="what" name="Cake size" required>
           <option value="">Choose one</option>
           <option>4" tall (serves 2 to 5), from &pound;55</option>
@@ -311,10 +315,23 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       <label for="design">Design description <span class="req">*</span><textarea id="design" name="Design description" required placeholder="For example: pink with gold glitter, pretty piped borders"></textarea></label>
       <label for="colours">Colour scheme <span class="req">*</span><input id="colours" name="Colour scheme" required placeholder="e.g. Pink and gold"></label>
       <div class="swatches" id="swatches" role="group" aria-label="Tap colours to add them"><span class="sw-label">Tap to add:</span></div>
-      <div class="row2">
-        <label for="msg">Text on your cake <span class="opt">(optional)</span><input id="msg" name="Text on cake" placeholder="e.g. Happy 30th Ryan"></label>
-        <label for="textColour">Text colour <span class="opt">(optional)</span><input id="textColour" name="Text colour" placeholder="e.g. Gold"></label>
+      <div class="deliv-note topper-note">
+        <b>Text and toppers</b>
+        <p>I don't do handwritten or piped text on cakes. All toppers are made by an external supplier and printed on glitter card or mirror card (included), or acrylic for an extra &pound;10.</p>
       </div>
+      <div class="row2">
+        <label for="msg">Text for your topper <span class="opt">(optional)</span><input id="msg" name="Text on topper" placeholder="e.g. Happy 30th Ryan"></label>
+        <label for="textColour">Topper colour <span class="opt">(optional)</span><input id="textColour" name="Topper colour" placeholder="e.g. Gold"></label>
+      </div>
+      <label for="topperType">Topper finish <span class="opt">(optional)</span>
+        <select id="topperType" name="Topper finish">
+          <option value="">Choose one</option>
+          <option>Glitter card (included)</option>
+          <option>Mirror card (included)</option>
+          <option>Acrylic (+&pound;10)</option>
+          <option>No topper, thanks</option>
+        </select>
+      </label>
       <div class="label addons-wrap">Add-ons <span class="opt">(optional, tick any you'd like)</span>
         <div class="addons" id="addons">
           <label class="addon"><input type="checkbox" name="Acrylic topper" data-price="10" value="Yes, please upgrade to an acrylic topper (+£10)"><span class="ad-name">Acrylic topper</span><span class="ad-price">+&pound;10</span></label>
@@ -375,6 +392,11 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     ig.required = !none; ig.disabled = none; if (none) ig.value = "";
     ig.closest("label").style.opacity = none ? ".45" : "";
   });
+
+  // Topper finish and the acrylic add-on stay in step
+  const acr = $('input[name="Acrylic topper"]'), tType = $("#topperType");
+  tType.addEventListener("change", () => { const want = /acrylic/i.test(tType.value); if (acr.checked !== want) { acr.checked = want; acr.dispatchEvent(new Event("change", { bubbles: true })); } });
+  acr.addEventListener("change", () => { if (acr.checked && !/acrylic/i.test(tType.value)) tType.value = "Acrylic (+£10)"; if (!acr.checked && /acrylic/i.test(tType.value)) tType.value = ""; });
 
   // Cupcake add-on: one box at a time, and not when the order is already cupcakes
   document.querySelectorAll('#addons input[data-group="cups"]').forEach((cb) => cb.addEventListener("change", () => {
@@ -525,13 +547,13 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
         <div class="plate" style="width:210px"></div>`;
     } else {
       const fs = Math.max(12, Math.min(22, Math.round(s.w / Math.max(5, msg.length * .55))));
-      const topperText = acrylic ? "&#10022; acrylic &#10022;" : "&#10022; topper &#10022;";
+      const noTopper = /no topper/i.test($("#topperType").value);
+      const topperText = msg ? escapeHtml(msg.length > 18 ? msg.slice(0, 17) + "…" : msg) : (acrylic ? "&#10022; acrylic &#10022;" : "&#10022; topper &#10022;");
       html = `${candle ? '<i class="candle"></i>' : ""}
-        <div class="topper${acrylic ? " acrylic" : ""}"><span class="sign">${topperText}</span><span class="sticks"><i></i><i></i></span></div>
+        ${noTopper ? "" : `<div class="topper${acrylic ? " acrylic" : /mirror/i.test($("#topperType").value) ? " mirror" : " glitter"}"><span class="sign"${tcol ? ` style="color:${tcol}"` : ""}>${topperText}</span><span class="sticks"><i></i><i></i></span></div>`}
         <div class="tier" style="width:${s.w}px;height:${s.h}px;--bc:${bc};--ac:${ac};--sp:${flav ? flav[1] : "#F3DFA2"};--tc:${tcol || (bc === "#222222" ? "#F3E7DA" : "#4A3128")}">
           ${flav ? `<span class="slice${flav[3] ? " speckle" : ""}"></span>` : ""}
           ${s.heart ? `<svg class="heartmark" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84 C20 62 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 62 50 84 Z"/></svg>` : ""}
-          ${msg ? `<span class="words" style="font-size:${fs}px">${escapeHtml(msg)}</span>` : ""}
           <span class="deco-layer">${decorations(s, cols)}</span>
         </div>
         <div class="plate" style="width:${s.w + 48}px"></div>${sideCups(cols, ac)}`;
