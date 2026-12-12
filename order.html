@@ -104,6 +104,12 @@ label > input, label > select, label > textarea, label > .hint, .label > input, 
 .btn[disabled] { opacity: .6; cursor: wait; }
 .send p { margin: 0; font-size: .85rem; color: var(--muted); max-width: 46ch; }
 .error { color: #F0B4A8; font-size: .95rem; }
+.fallback { width: 100%; max-width: 520px; display: grid; gap: 14px; justify-items: center; padding: 24px 20px; border: 2px solid var(--latte); border-radius: 10px; background: var(--deep); }
+.fallback b { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.fallback p { color: var(--muted); }
+.fallback .btn { text-decoration: none; }
+.fb-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+.fb-link { background: none; border: 0; padding: 4px 0; color: var(--latte); font: 700 .78rem/1.4 var(--body); letter-spacing: .16em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 .bad { border-color: #F0B4A8 !important; box-shadow: 0 0 0 1px #F0B4A8; }
 .choices.bad { box-shadow: none; outline: 1px solid #F0B4A8; outline-offset: 4px; }
 /* ===== Live cake preview and price guide ===== */
@@ -360,6 +366,12 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       <button class="btn" type="submit" id="sendBtn">Send my enquiry</button>
       <p id="sendNote" hidden>Sending your enquiry. Please keep this page open, it can take a few seconds.</p>
       <p class="error" id="formError" hidden>Please fill in the boxes marked with a star.</p>
+      <div class="fallback" id="fallback" hidden>
+        <b id="fbTitle">Taking a while? Send it by email instead</b>
+        <p>Your answers are all ready. Tap the button and your email app will open with everything filled in, so you just press send. If you added photos, please attach them to the email or DM them to me.</p>
+        <a class="btn" id="mailBtn" href="mailto:njcakeacademy@outlook.com">Send by email</a>
+        <div class="fb-row"><button type="button" class="fb-link" id="copyBtn">Copy my answers</button><a class="fb-link" href="https://www.instagram.com/cakesbynashadajones" target="_blank" rel="noopener">DM me on Instagram</a></div>
+      </div>
       <p>I'll reply by email or Instagram, usually within 48 hours.</p>
     </div>
   </form>
@@ -667,22 +679,40 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     return fd;
   }
   async function post(fd) {
-    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 12000);
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 25000);
     try {
       const r = await fetch(ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: ctrl.signal });
       const j = await r.json().catch(() => ({}));
       return r.ok && String(j.success) === "true";
     } finally { clearTimeout(t); }
   }
+  // Backup: the same answers as plain text, for email or copying
+  function answersText() {
+    const fd = buildData(false), lines = [];
+    for (const [k, v] of fd.entries()) { if (k.startsWith("_") || typeof v !== "string" || !v.trim()) continue; lines.push(`${k}: ${v.trim()}`); }
+    return { subject: fd.get("_subject"), body: lines.join("\n") };
+  }
+  function showFallback(failed) {
+    const { subject, body } = answersText();
+    $("#mailBtn").href = `mailto:njcakeacademy@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + "\n\n(Sent by email because the website form was busy)")}`;
+    $("#fbTitle").textContent = failed ? "Please send it by email instead" : "Taking a while? Send it by email instead";
+    $("#fallback").hidden = false;
+  }
+  $("#copyBtn").addEventListener("click", async () => {
+    const { subject, body } = answersText(), txt = subject + "\n\n" + body;
+    try { await navigator.clipboard.writeText(txt); $("#copyBtn").textContent = "Copied! Paste it in a DM or email"; }
+    catch (_) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); $("#copyBtn").textContent = "Copied!"; } catch (e) {} ta.remove(); }
+  });
   async function sendEnquiry() {
     btn.disabled = true; btn.textContent = "Sending...";
+    const fbTimer = setTimeout(() => showFallback(false), 15000);
     const slow = setTimeout(() => { btn.textContent = "Still sending..."; const n = $("#sendNote"); n.hidden = false; }, 4000);
     const hasPhotos = [...document.querySelectorAll('#orderForm input[type="file"]')].some((f) => f.files && f.files.length);
     let ok = false;
     try { ok = await post(buildData(true)); } catch (_) { ok = false; }
     if (!ok && hasPhotos) { try { ok = await post(buildData(false)); } catch (_) { ok = false; } }   // try again without photos
     else if (!ok) { try { await new Promise((r) => setTimeout(r, 1000)); ok = await post(buildData(false)); } catch (_) { ok = false; } } // one more go
-    clearTimeout(slow); $("#sendNote").hidden = true;
+    clearTimeout(slow); clearTimeout(fbTimer); $("#sendNote").hidden = true;
     if (ok) {
       store.set("nj-order-summary", { name: $("#name").value.trim().split(/\s+/)[0], occasion: $("#occasion").value, date: $("#date").value,
         size: $("#what").value, flavour: $("#flavour").value, colours: colIn.value, msg: $("#msg").value, price: $("#priceField").value });
@@ -690,8 +720,9 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       return;
     }
     btn.disabled = false; btn.textContent = "Try sending again";
-    alertBox("Sorry, your enquiry didn't send. Please check your internet connection and tap 'Try sending again'. Your answers are saved. If it still won't send, please DM me on Instagram @cakesbynashadajones or email njcakeacademy@outlook.com.");
-    $("#formError").scrollIntoView({ behavior: "smooth", block: "center" });
+    alertBox("Sorry, the form is busy right now and your enquiry didn't send. Your answers are saved. Please use the email button below, it only takes a second.");
+    showFallback(true);
+    $("#fallback").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   addEventListener("pageshow", () => { btn.disabled = false; btn.textContent = "Send my enquiry"; });
 </script>
