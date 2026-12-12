@@ -11,327 +11,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Josefin+Sans:wght@300;400;600&display=swap">
-<style>
-/* Layout: a warm cream page with generous space. Cocoa for type, latte for quiet panels, chestnut brown for actions. */
-:root {
-  --cocoa: #33221F;
-  --latte: #CCB395;
-  --cream: #F5ECE1;       /* warm page background */
-  --latte-soft: #EADDCB;
-  --line: #DCCAB4;
-  --white: #FCF8F3;       /* warm off-white for cards */
-  --accent: #6B4433;      /* chestnut brown for buttons and highlights */
-  --accent-hover: #573628;
-  --muted: #7A6255;
-  --display: "Italiana", "Didot", "Bodoni 72", Georgia, serif;
-  --script: "Cormorant Garamond", Georgia, serif;
-  --body: "Josefin Sans", "Futura", "Century Gothic", system-ui, sans-serif;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--cream); color: var(--cocoa); font-family: var(--body); font-weight: 300; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(2.2rem, 4.6vw, 3.2rem); }
-h3 { font-size: 1.6rem; }
-p { margin: 0; }
-h1 em, h2 em { font-family: var(--script); font-style: italic; font-weight: 400; font-size: 1.06em; }
-.eyebrow { font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 400; color: var(--muted); }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.section { padding-block: clamp(72px, 10vw, 128px); }
-.section--soft { background: var(--latte-soft); }
-.head { display: grid; gap: 14px; max-width: 600px; margin-bottom: clamp(36px, 5vw, 56px); }
-.head p:not(.eyebrow) { color: var(--muted); }
-.head--center { margin-inline: auto; text-align: center; justify-items: center; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 15px 26px; border-radius: 2px; border: 1px solid var(--cocoa); background: none; cursor: pointer;
-  font: 400 .76rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; transition: background .25s, color .25s, border-color .25s; }
-.btn:hover { background: var(--cocoa); color: var(--white); }
-.btn--solid { background: var(--accent); border-color: var(--accent); color: var(--white); }
-.btn--solid:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn--light { border-color: var(--latte); color: var(--latte-soft); }
-.btn--light:hover { background: var(--latte-soft); color: var(--accent); border-color: var(--latte-soft); }
-.arr { width: 11px; height: 11px; flex: none; }
-.link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border-bottom: 1px solid var(--latte); padding-bottom: 2px; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; }
-.link:hover { border-color: var(--accent); color: var(--accent); }
-
-/* Header */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--cream); }
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(245,236,225,.94); border-bottom: 1px solid transparent; transition: border-color .3s; }
-.site-header.scrolled { border-color: var(--line); }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
-.site-header .banner { height: 48px; width: auto; }
-@media (max-width: 400px) { .site-header .banner { height: 40px; } }
-.nav { display: flex; align-items: center; gap: 34px; }
-.nav a { text-decoration: none; font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; }
-.nav a:not(.btn):hover { color: var(--accent); }
-.nav .btn { padding: 12px 22px; }
-.menu-btn { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
-.menu-btn span { display: block; width: 26px; height: 1px; background: var(--cocoa); transition: transform .3s, opacity .3s; }
-.menu-btn span + span { margin-top: 7px; }
-.menu-open .menu-btn span:first-child { transform: translateY(4px) rotate(45deg); }
-.menu-open .menu-btn span:last-child { transform: translateY(-4px) rotate(-45deg); }
-@media (max-width: 860px) {
-  .menu-btn { display: block; }
-  .nav { position: fixed; inset: calc(72px + env(safe-area-inset-top, 0px)) 0 auto 0; background: var(--cream); flex-direction: column; align-items: stretch; gap: 0;
-    padding: 8px max(20px, env(safe-area-inset-right, 0px)) 28px max(20px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); box-shadow: 0 20px 40px rgba(51,34,31,.08); }
-  .nav a:not(.btn) { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
-  .nav .btn { margin-top: 22px; }
-  .site-header:not(.menu-open) .nav { display: none; }
-}
-
-/* Hero: words only, centred, lots of air */
-.hero { padding-block: clamp(72px, 12vw, 160px) clamp(64px, 9vw, 120px); }
-.hero .wrap { display: grid; justify-items: center; text-align: center; }
-.hero-copy { display: grid; gap: 28px; justify-items: center; min-width: 0; }
-.hero-copy h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); max-width: 13ch; }
-.hero-lede { font-size: 1.15rem; max-width: 42ch; color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 26px; }
-
-/* Intro */
-.intro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.intro div { background: var(--white); padding: 30px 26px; display: grid; gap: 4px; text-align: center; }
-.intro strong { font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
-.intro span { font-size: .92rem; color: var(--muted); }
-@media (max-width: 700px) { .intro { grid-template-columns: 1fr; } }
-.statement { max-width: 760px; margin: clamp(64px, 9vw, 112px) auto 0; text-align: center; font-family: var(--script); font-style: italic; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.35; color: var(--accent); }
-
-
-/* Find your occasion */
-.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: clamp(36px, 5vw, 52px); }
-.row-head .head { margin-bottom: 0; }
-.occ-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.occ { display: grid; gap: 14px; text-decoration: none; border: 0; padding: 0; background: none; text-align: left; }
-.pic { aspect-ratio: 4 / 5; overflow: hidden; background: var(--latte-soft); display: grid; place-items: center; }
-.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-.pic img.ph-mark { width: 64px; height: auto; opacity: .35; }
-.occ:hover .pic img:not(.ph-mark), .fav:hover .pic img:not(.ph-mark) { transform: scale(1.04); }
-.occ .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.occ h3 { font-size: 1.55rem; }
-.occ small { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.occ:hover h3 { color: var(--accent); }
-@media (max-width: 860px) { .occ-grid { grid-template-columns: 1fr 1fr; gap: 16px; } .occ h3 { font-size: 1.25rem; } }
-
-/* Favourites: swipe sideways */
-.fav-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 54px) / 4); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 14px; scrollbar-width: thin; scrollbar-color: var(--latte) transparent; }
-.fav { position: relative; scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
-.fav .tag { position: absolute; top: 12px; left: 12px; background: var(--white); padding: 7px 11px 5px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
-.fav.placeholder { cursor: default; }
-.row-arrows { display: flex; gap: 10px; }
-.row-arrows button { width: 46px; height: 46px; border: 1px solid var(--line); background: var(--white); cursor: pointer; font-size: 1.05rem; transition: border-color .2s; }
-.row-arrows button:hover { border-color: var(--cocoa); }
-@media (max-width: 860px) { .fav-row { grid-auto-columns: 62%; } }
-
-.occ-tip { font-size: .9rem; color: var(--muted); }
-.occ { cursor: pointer; transition: opacity .3s; }
-.occ-grid.has-pick .occ:not(.on) { opacity: .45; }
-.occ.on h3 { color: var(--accent); }
-.occ-view { margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(36px, 5vw, 56px); border-top: 1px solid var(--line); animation: pop .5s ease both; }
-.occ-view-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px; }
-.occ-view-head .head { margin-bottom: 0; }
-
-/* Gallery */
-.tabs { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
-.tab { background: none; border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; padding: 0 0 14px; cursor: pointer; font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); transition: color .2s, border-color .2s; }
-.tab:hover { color: var(--cocoa); }
-.tab[aria-selected="true"] { color: var(--cocoa); border-color: var(--cocoa); }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.cake { display: grid; gap: 12px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
-.cake:hover .pic img:not(.ph-mark) { transform: scale(1.04); }
-.cake .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.cake .cap b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
-.cake .cap small { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.cake.placeholder { cursor: default; }
-.cake.is-hidden { display: none; }
-.cake.pop { animation: pop .5s ease both; }
-@keyframes pop { from { opacity: .2; } to { opacity: 1; } }
-@media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
-@media (max-width: 520px) { .cake .cap { flex-direction: column; gap: 0; } .cake .cap b { font-size: 1.1rem; } }
-
-/* Lightbox */
-.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(245,236,225,.97); display: grid; place-items: center; padding: max(64px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); }
-.lightbox figure { margin: 0; display: grid; gap: 16px; justify-items: center; }
-.lightbox img { max-height: 76vh; width: auto; }
-.lightbox figcaption { text-align: center; display: grid; gap: 2px; }
-.lightbox figcaption b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
-.lightbox-close { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: calc(20px + env(safe-area-inset-right, 0px)); padding: 11px 20px; }
-
-/* Prices */
-.prices-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
-.prices-layout .head { margin-bottom: 0; }
-.price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-.price-list .name { display: grid; gap: 2px; }
-.price-list li.group { display: block; padding: 34px 0 12px; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); font-weight: 400; }
-.price-list li.group:first-child { padding-top: 18px; }
-.price-list .name b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
-.price-list .name span { font-size: .92rem; color: var(--muted); }
-.price-list .amount { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
-.price-list .amount strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0; color: var(--accent); margin-left: 6px; font-variant-numeric: tabular-nums; }
-.budget { margin-top: 18px; padding: 20px 22px; background: var(--white); border-left: 2px solid var(--accent); display: grid; gap: 4px; }
-.budget b { font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--accent); }
-.budget p { font-size: .95rem; color: var(--muted); }
-.small-note { font-size: .9rem; color: var(--muted); margin-top: 22px; }
-@media (max-width: 820px) { .prices-layout { grid-template-columns: 1fr; } }
-
-/* Plan tools */
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.tool { background: var(--white); padding: clamp(26px, 4vw, 44px); display: grid; gap: 18px; align-content: start; min-width: 0; }
-.tool label { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 400; color: var(--muted); }
-.date-wrap { position: relative; min-width: 0; }
-.tool input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: 54px; margin: 0;
-  font: 400 1.05rem/1.2 var(--body); padding: 0 16px; border: 1px solid var(--line); border-radius: 2px; background: var(--cream); color: var(--cocoa); text-align: left; color-scheme: dark; }
-.tool input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
-.tool input[type="date"]::-webkit-calendar-picker-indicator { opacity: .7; cursor: pointer; }
-.tool input[type="date"]:focus { outline: none; border-color: var(--latte); }
-.date-hint { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); font-size: 1rem; }
-.date-hint { display: none; }
-@supports selector(::-webkit-datetime-edit) {
-  .date-hint { display: block; }
-  .date-wrap:not(.has-value) input[type="date"]:not(:focus)::-webkit-datetime-edit { color: transparent; }
-  .date-wrap:focus-within .date-hint { display: none; }
-}
-.date-wrap.has-value .date-hint { display: none !important; }
-.tool input[type="range"] { width: 100%; accent-color: var(--accent); }
-.guests { font-family: var(--display); font-size: 3.2rem; line-height: 1; }
-.guests small { font-family: var(--body); font-size: .85rem; letter-spacing: .14em; margin-left: 8px; color: var(--muted); }
-.result { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 4px; }
-.result b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--accent); }
-.result p { color: var(--muted); font-size: .95rem; }
-.cake-stage { position: relative; height: 300px; background: var(--latte-soft); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 26px; overflow: hidden; }
-.cake-stage .hint { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
-.candle { width: 7px; height: 26px; margin-bottom: 9px; background: repeating-linear-gradient(-45deg, var(--accent) 0 4px, var(--white) 4px 7px); border-radius: 2px; position: relative; transition: margin .5s; }
-.candle::after { content: ""; position: absolute; left: 50%; top: -15px; width: 10px; height: 15px; margin-left: -5px; background: radial-gradient(ellipse at 50% 70%, #FFF3C4 0 30%, #F2B14C 55%, transparent 72%); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: flicker 1.2s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-@keyframes flicker { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.12, .92) rotate(3deg); } }
-.tier { position: relative; width: 0; height: 0; border-radius: 6px 6px 3px 3px; transition: width .55s cubic-bezier(.3,1.4,.5,1), height .55s cubic-bezier(.3,1.4,.5,1), opacity .3s;
-  background: linear-gradient(to bottom, var(--white) 0 58%, var(--accent) 58% 66%, var(--white) 66%); border: 1px solid var(--line); }
-.tier::before, .tier::after { content: ""; position: absolute; left: -5px; right: -5px; height: 14px; background: radial-gradient(circle at 7px 7px, var(--latte) 6px, transparent 6.5px) repeat-x; background-size: 14px 14px; }
-.tier::before { top: -8px; }
-.tier::after { bottom: -6px; }
-.tier.off { opacity: 0; border-width: 0; }
-.tier.off::before, .tier.off::after { display: none; }
-.plate { height: 12px; margin-top: 4px; background: var(--white); border: 1px solid var(--line); border-radius: 50%; transition: width .55s cubic-bezier(.3,1.4,.5,1); }
-.cake-stage.bump .tier:not(.off) { animation: bump .4s ease; }
-@keyframes bump { 50% { transform: translateY(-4px); } }
-@media (max-width: 820px) { .tools { grid-template-columns: 1fr; } }
-
-/* Steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); counter-reset: step; }
-.step { display: grid; gap: 10px; align-content: start; padding-top: 22px; border-top: 1px solid var(--line); }
-.step::before { counter-increment: step; content: "Step " counter(step); font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
-.step p { color: var(--muted); }
-@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
-
-/* Happy customers */
-.happy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-.happy { margin: 0; display: grid; gap: 12px; }
-.happy img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
-.happy figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.happy figcaption b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; }
-.happy figcaption span { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-@media (max-width: 560px) { .happy-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .happy figcaption { flex-direction: column; gap: 0; } .happy figcaption b { font-size: 1.1rem; } }
-
-/* Reviews: one at a time */
-.quote-box { max-width: 760px; margin: 0 auto; text-align: center; display: grid; gap: 26px; justify-items: center; }
-.quote-box blockquote { margin: 0; font-family: var(--script); font-style: italic; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.4; min-height: 3em; transition: opacity .35s; }
-.quote-box .who { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); transition: opacity .35s; }
-.quote-nav { display: flex; align-items: center; gap: 18px; }
-.quote-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); cursor: pointer; font-size: 1.1rem; transition: border-color .2s; }
-.quote-nav button:hover { border-color: var(--cocoa); }
-.dots { display: flex; gap: 8px; }
-.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s; }
-.dots i.on { background: var(--accent); }
-.fade { opacity: 0; }
-
-/* FAQ */
-.faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
-.faq-layout .head { margin-bottom: 0; }
-.faq { border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 0; font-size: 1.05rem; font-weight: 400; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 1.4rem; font-weight: 300; color: var(--accent); transition: transform .3s; flex: none; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq .answer { padding: 0 0 24px; max-width: 60ch; color: var(--muted); }
-@media (max-width: 820px) { .faq-layout { grid-template-columns: 1fr; } }
-
-/* Enquire band and footer */
-.cta { background: var(--accent); color: var(--latte-soft); text-align: center; }
-.cta .wrap { display: grid; justify-items: center; gap: 22px; }
-.cta .seal { width: 96px; }
-.cta p { max-width: 44ch; color: var(--latte); }
-.cta .actions { justify-content: center; gap: 14px; }
-.site-footer { background: var(--cocoa); color: var(--latte); padding-block: 48px calc(40px + env(safe-area-inset-bottom, 0px)); font-size: .85rem; }
-.site-footer .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 24px 48px; align-items: center; }
-.site-footer img { height: 52px; width: auto; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; }
-.site-footer nav a { text-decoration: none; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; }
-.site-footer nav a:hover { color: var(--white); }
-.foot-contact { display: grid; gap: 4px; justify-items: end; text-align: right; }
-.foot-contact a { color: var(--latte-soft); text-decoration: none; overflow-wrap: anywhere; }
-.foot-contact a:hover { color: var(--white); text-decoration: underline; }
-@media (max-width: 760px) { .foot-contact { justify-items: center; text-align: center; } }
-.cta-email { font-size: .95rem; }
-.cta-email a { color: var(--latte-soft); overflow-wrap: anywhere; }
-@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
-
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 60;
-  background: var(--cocoa); color: var(--latte-soft); padding: 14px 22px; border-radius: 999px; font-size: .9rem; transition: opacity .3s, transform .3s; max-width: calc(100% - 40px); text-align: center; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-.reveal-ready .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
-.reveal-ready .reveal.in { opacity: 1; transform: none; }
-
-/* ===== Burgundy theme (bold) ===== */
-:root {
-  --cream: #4A0F1E; --white: #5A1526; --latte-soft: #3B0A17; --line: #7E3445;
-  --cocoa: #FBEFE8; --muted: #EBC9C4; --latte: #F0D2A8; --accent: #F0D2A8; --accent-hover: #FFE6C2;
-  color-scheme: dark;
-}
-.site-header { background: #4A0F1E !important; }
-.site-header.scrolled { box-shadow: 0 10px 30px rgba(20,3,8,.35); }
-.btn { font-weight: 700; border-width: 2px; border-radius: 999px; padding: 16px 28px; }
-.btn--solid { color: #4A0F1E; box-shadow: 0 8px 22px rgba(20,3,8,.35); }
-.btn--solid:hover { transform: translateY(-2px); }
-.btn:hover { color: #4A0F1E; }
-.nav a { font-weight: 600; }
-.eyebrow { font-weight: 700; color: var(--latte); }
-.link { font-weight: 700; border-bottom-width: 2px; }
-h2 { font-size: clamp(2.6rem, 5.6vw, 4rem); }
-.hero-copy h1 { font-size: clamp(3.2rem, 9vw, 6.8rem); }
-h1 em, h2 em { color: var(--latte); }
-.hero { background: radial-gradient(ellipse 70% 60% at 50% 40%, #6B1A2E 0%, rgba(74,15,30,0) 70%); }
-.hero-lede { font-size: 1.25rem; color: var(--cocoa); }
-.statement { color: var(--latte); font-size: clamp(1.9rem, 3.8vw, 2.8rem); }
-.occ h3 { font-weight: 400; }
-.site-footer, .toast { background: #2A0610; color: var(--latte); }
-.cta { background: #6B1A2E; color: #FBEFE8; }
-.cta p { color: var(--muted); }
-.cta-email a, .foot-contact a { color: #FBEFE8; }
-.lightbox { background: rgba(42,6,16,.97) !important; }
-.btn--light { color: #FBEFE8; border-color: var(--latte); }
-.btn--light:hover { background: #FBEFE8; color: #4A0F1E; border-color: #FBEFE8; }
-.fav .tag { color: var(--cocoa); }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 12 12"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol></svg>
 
 <header class="site-header" id="header">
   <div class="wrap">
-    <a href="#top" aria-label="Cakes by Nashada Jones, back to top"><img class="banner" src="assets/brand/wordmark-cream.png" alt="Cakes by Nashada Jones"></a>
+    <a href="/" aria-label="Cakes by Nashada Jones, home"><img class="banner" src="assets/brand/wordmark-cream.png" alt="Cakes by Nashada Jones"></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#occasions">Cakes</a>
-      <a href="#prices">Prices</a>
-      <a href="#plan">Plan your cake</a>
-      <a href="#faq">FAQ</a>
+      <a href="/cakes">Cakes</a>
+      <a href="/prices">Prices</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/faq">FAQ</a>
       <a class="btn btn--solid" href="/order">Enquire now <svg class="arr"><use href="#arr"/></svg></a>
     </nav>
   </div>
@@ -346,106 +39,30 @@ h1 em, h2 em { color: var(--latte); }
         <p class="hero-lede">Hand-piped cakes and cupcakes for birthdays, baby showers, weddings, anniversaries and everything in between.</p>
         <div class="actions">
           <a class="btn btn--solid" href="/order">Enquire now <svg class="arr"><use href="#arr"/></svg></a>
-          <a class="link" href="#occasions">View the cakes <svg class="arr"><use href="#arr"/></svg></a>
+          <a class="link" href="/cakes">View the cakes <svg class="arr"><use href="#arr"/></svg></a>
         </div>
       </div>
     </div>
   </section>
-
   <section>
     <div class="wrap">
       <p class="statement reveal">Every cake is baked to order and finished by hand, from soft ruffles and bows to bold drips and gold details.</p>
     </div>
   </section>
-
-  <section class="section" id="occasions">
+  <section class="section">
     <div class="wrap">
-      <div class="row-head">
-        <div class="head">
-          <p class="eyebrow">Something for every occasion</p>
-          <h2>Find your <em>occasion.</em></h2>
-        </div>
-        <p class="occ-tip">Tap an occasion to see the cakes.</p>
+      <div class="head head--center">
+        <p class="eyebrow">Take a look around</p>
+        <h2>Where would you like to <em>start?</em></h2>
       </div>
-      <div class="occ-grid" id="occGrid"></div>
-      <div class="occ-view" id="occView" hidden>
-        <div class="occ-view-head">
-          <div class="head"><p class="eyebrow" id="occCount"></p><h2 id="occTitle"></h2></div>
-          <button class="btn" id="occClose">Close</button>
-        </div>
-        <div class="grid" id="grid"></div>
+      <div class="explore">
+        <a href="/cakes"><span class="pic"><img src="assets/cakes/pearls-and-pressed-flowers.jpg" alt="A cream cake with pearls and pressed flowers" loading="lazy"></span><span class="row"><h3>The cakes</h3><svg class="arr"><use href="#arr"/></svg></span><small>Browse by occasion</small></a>
+        <a href="/prices"><span class="pic"><img src="assets/cakes/pink-rose-cupcakes.jpg" alt="Pink rose cupcakes" loading="lazy"></span><span class="row"><h3>Prices</h3><svg class="arr"><use href="#arr"/></svg></span><small>Sizes, extras, planner</small></a>
+        <a href="/reviews"><span class="pic"><img src="assets/cakes/customer-jasmine-24th.jpg" alt="A happy customer holding her birthday cake" loading="lazy" style="object-position:center 30%"></span><span class="row"><h3>Reviews</h3><svg class="arr"><use href="#arr"/></svg></span><small>Happy customers</small></a>
+        <a href="/faq"><span class="pic"><img src="assets/cakes/bows-for-bae.jpg" alt="A cake with bows" loading="lazy"></span><span class="row"><h3>FAQ</h3><svg class="arr"><use href="#arr"/></svg></span><small>How ordering works</small></a>
       </div>
     </div>
   </section>
-
-  <section class="section section--soft" id="prices">
-    <div class="wrap prices-layout">
-      <div class="head">
-        <p class="eyebrow">Pricing</p>
-        <h2>Starting <em>prices.</em></h2>
-        <p>These are starting prices. Every cake is bespoke and made to order, so your final price will depend on your design and details.</p>
-        <p class="small-note">Orders aren't taken on this site. To book, send me a message or fill in my order form.</p>
-      </div>
-      <div class="reveal">
-      <ul class="price-list">
-        <li class="group">Classic cakes</li>
-        <li><span class="name"><b>4 inch cake</b><span>Perfect for a small celebration</span></span><span class="amount">from<strong>&pound;55</strong></span></li>
-        <li><span class="name"><b>6 inch 2-layer cake</b><span>A shorter cake, great value</span></span><span class="amount">from<strong>&pound;75</strong></span></li>
-        <li><span class="name"><b>6 inch tall cake</b><span>A lovely size for most parties</span></span><span class="amount">from<strong>&pound;85</strong></span></li>
-        <li><span class="name"><b>8 inch 2-layer cake</b><span>A shorter cake for bigger groups</span></span><span class="amount">from<strong>&pound;90</strong></span></li>
-        <li><span class="name"><b>8 inch tall cake</b><span>For bigger celebrations</span></span><span class="amount">from<strong>&pound;100</strong></span></li>
-        <li class="group">Heart cakes</li>
-        <li><span class="name"><b>6 inch heart cake</b><span>A pretty heart shape, piped your way</span></span><span class="amount">from<strong>&pound;75</strong></span></li>
-        <li><span class="name"><b>8 inch heart cake</b><span>A bigger heart for bigger celebrations</span></span><span class="amount">from<strong>&pound;95</strong></span></li>
-        <li class="group">Themed cakes</li>
-        <li><span class="name"><b>6 inch themed cake</b><span>Cartoon themes for kids, football and more</span></span><span class="amount">from<strong>&pound;125</strong></span></li>
-        <li><span class="name"><b>8 inch themed cake</b><span>A bigger showstopper for your theme</span></span><span class="amount">from<strong>&pound;145</strong></span></li>
-        <li class="group">Cupcakes</li>
-        <li><span class="name"><b>Box of 12 cupcakes</b><span>Minimum order. Decorated to match your theme</span></span><span class="amount">from<strong>&pound;35</strong></span></li>
-        <li class="group">Extras</li>
-        <li><span class="name"><b>Acrylic topper</b><span>Every cake comes with a personalised topper on glitter or mirror card. Upgrade to acrylic</span></span><span class="amount">add<strong>&pound;10</strong></span></li>
-        <li><span class="name"><b>Bows</b><span>Ribbon bows on your cake</span></span><span class="amount">add<strong>&pound;3</strong></span></li>
-        <li><span class="name"><b>Cake balls</b><span>Chocolate spheres in your colours</span></span><span class="amount">add<strong>&pound;10</strong></span></li>
-        <li><span class="name"><b>Flowers</b><span>Fresh or dried flower details</span></span><span class="amount">add<strong>&pound;8</strong></span></li>
-        <li><span class="name"><b>Edible money notes</b><span>A fan of edible notes on top of your cake</span></span><span class="amount">add<strong>&pound;6.50</strong></span></li>
-        <li><span class="name"><b>Picture cut-out</b><span>A printed cut-out of a picture or character on your cake</span></span><span class="amount">add<strong>&pound;6</strong></span></li>
-        <li><span class="name"><b>Edible pearls</b><span>Little sugar pearls in white or your colours</span></span><span class="amount">add<strong>&pound;1</strong></span></li>
-        <li><span class="name"><b>Add cupcakes</b><span>A matching box of 6 (&pound;20) or 12 (&pound;35) with your cake</span></span><span class="amount">add<strong>&pound;20</strong></span></li>
-      </ul>
-        <div class="budget" style="margin-top: 28px">
-          <b>On a budget?</b>
-          <p>No problem. You can buy your own toppers and decorations, and I'll add them to your cake for you.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--soft" id="plan" style="padding-top: 0">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Plan your cake</p>
-        <h2>Two quick <em>questions.</em></h2>
-      </div>
-      <div class="tools">
-        <div class="tool">
-          <label for="eventDate">When is your celebration?</label>
-          <div class="date-wrap" id="dateWrap"><input type="date" id="eventDate" aria-label="Celebration date"><span class="date-hint">Tap to choose a date</span></div>
-          <div class="result" id="dateResult" aria-live="polite">
-            <b>Pick a date</b>
-            <p>I'll let you know if there's enough time. I like about 2 weeks' notice.</p>
-          </div>
-        </div>
-        <div class="tool">
-          <label for="guestRange">How many guests?</label>
-          <div class="guests"><span id="guestNum">12</span><small>guests</small></div>
-          <input type="range" id="guestRange" min="2" max="40" step="2" value="12">
-          <div class="cake-stage" id="cakeStage" aria-hidden="true"><span class="hint">Slide to watch your cake grow</span><i class="candle"></i><i class="tier" id="tierTop"></i><i class="tier" id="tierBottom"></i><i class="plate" id="plate"></i></div>
-          <div class="result" id="sizeResult" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="order">
     <div class="wrap">
       <div class="head">
@@ -459,21 +76,6 @@ h1 em, h2 em { color: var(--latte); }
       </div>
     </div>
   </section>
-
-  <section class="section" id="customers">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Happy customers</p>
-        <h2>Cakes at the <em>party.</em></h2>
-        <p>Real celebrations with my cakes. Tag me on Instagram and you could be next!</p>
-      </div>
-      <div class="happy-grid">
-        <figure class="happy"><img src="assets/cakes/customer-jasmine-24th.jpg" alt="A happy customer at her 24th birthday dinner holding a cream cake with pink roses and butterflies" loading="lazy"><figcaption><b>Jasmine's 24th</b><span>Birthday dinner</span></figcaption></figure>
-        <figure class="happy"><img src="assets/cakes/customer-janet-25th.jpg" alt="A happy customer at her 25th birthday holding a tall blue ridged cake with pampas and a gold 25" loading="lazy"><figcaption><b>Janet's 25th</b><span>Birthday party</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--soft" id="reviews">
     <div class="wrap">
       <div class="quote-box">
@@ -486,30 +88,10 @@ h1 em, h2 em { color: var(--latte); }
           <div class="dots" id="dots"></div>
           <button id="qNext" aria-label="Next review">&rarr;</button>
         </div>
+        <a class="link" href="/reviews">Read all reviews <svg class="arr"><use href="#arr"/></svg></a>
       </div>
     </div>
   </section>
-
-  <section class="section" id="faq">
-    <div class="wrap faq-layout">
-      <div class="head">
-        <p class="eyebrow">FAQ</p>
-        <h2>Good to <em>know.</em></h2>
-      </div>
-      <div class="faq">
-        <details><summary>How much notice do you need?</summary><div class="answer">I prefer about 2 weeks' notice so I can plan your cake properly. If your date is sooner, still message me. I can often fit shorter notice orders in.</div></details>
-        <details><summary>Do you only make buttercream cakes?</summary><div class="answer">Yes. I specialise in buttercream, so every cake is finished in smooth, hand-piped buttercream rather than fondant.</div></details>
-        <details><summary>What sizes do you offer?</summary><div class="answer">I make 4 inch, 6 inch and 8 inch cakes, plus boxes of cupcakes. Not sure which size you need? Try the guest slider above, or ask me.</div></details>
-        <details><summary>Can you write on the cake?</summary><div class="answer">I don't do handwritten or piped text on cakes. All toppers are made by an external supplier and printed on glitter card or mirror card, which is included, or acrylic for an extra &pound;10. Just tell me the wording on the order form.</div></details>
-        <details><summary>Can I bring my own toppers or decorations?</summary><div class="answer">Yes. If you're on a budget, you can buy your own toppers and decorations and I'll put them on your cake for you. Just let me know when you order.</div></details>
-        <details><summary>Is there a minimum order for cupcakes?</summary><div class="answer">Yes. Cupcakes come in boxes of 12, which is the minimum order. A box starts from &pound;35.</div></details>
-        <details><summary>Do you deliver?</summary><div class="answer">Yes. You can collect your cake, or I can arrange delivery through an external delivery company. Delivery isn't included in the cake price, and we'll talk through the details and cost by Instagram DM or email.</div></details>
-        <details><summary>Can I order through this website?</summary><div class="answer">Not directly. This site is a look book of my work. To order, send me a DM on Instagram or fill in my order form, and I'll take it from there.</div></details>
-        <details><summary>How do I secure my date?</summary><div class="answer">Once we've agreed your design, I'll send you an invoice. Your date is booked once your 50% deposit is received.</div></details>
-      </div>
-    </div>
-  </section>
-
   <section class="section cta" id="enquire">
     <div class="wrap">
       <img class="seal" src="assets/brand/seal-cream.png" alt="">
@@ -528,7 +110,7 @@ h1 em, h2 em { color: var(--latte); }
   <div class="wrap">
     <img src="assets/brand/wordmark-cream.png" alt="Cakes by Nashada Jones">
     <nav aria-label="Footer">
-      <a href="#occasions">Cakes</a><a href="#customers">Customers</a><a href="#prices">Prices</a><a href="#plan">Plan</a><a href="#faq">FAQ</a><a href="#enquire">Enquire</a>
+      <a href="/">Home</a><a href="/cakes">Cakes</a><a href="/prices">Prices</a><a href="/reviews">Reviews</a><a href="/faq">FAQ</a><a href="/order">Enquire</a>
     </nav>
     <div class="foot-contact">
       <a href="https://www.instagram.com/cakesbynashadajones" target="_blank" rel="noopener">Instagram</a>
@@ -545,212 +127,9 @@ h1 em, h2 em { color: var(--latte); }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// ---- Your links. Paste them between the quote marks. ----
-const LINKS = {
-  instagram: "https://www.instagram.com/cakesbynashadajones",
-  form: "/order"   // your order form page
-};
-
-// ---- Occasion cards (each shows the first photo with that tag) ----
-const OCCASIONS = [
-  { tag: "birthday", name: "Birthdays", line: "Another year, another slice" },
-  { tag: "kids", name: "Kids' parties", line: "Their favourite things, in cake" },
-  { tag: "baby", name: "Baby showers", line: "Showers and gender reveals" },
-  { tag: "celebration", name: "Celebrations", line: "Christenings, graduations and more" },
-  { tag: "cupcakes", name: "Cupcakes", line: "Boxes of 12 for sharing" },
-  { tag: "business", name: "Business and events", line: "Your logo or brand, on cupcakes" }
-];
-
-// ---- Your cakes. Add a new line for each photo. ----
-// tag: birthday, kids, baby, celebration, cupcakes, business, wedding, anniversary
-// The first cake with each tag is the photo on that occasion card.
-const CAKES = [
-  { img: "assets/cakes/pearls-and-pressed-flowers.jpg", title: "Pearls and pressed flowers", tag: "birthday", alt: "Heart cake with coral piping, pearls, pink ribbons and dried flowers" },
-  { img: "assets/cakes/red-roses-and-gold-60th.jpg", title: "Red roses and gold 60th", tag: "birthday", alt: "Two-tier white and gold cake with deep red roses and a gold 60 topper" },
-  { img: "assets/cakes/still-not-thirty.jpg", title: "Still not thirty", tag: "birthday", alt: "Tall cream cake with piped shells and black ribbon bows" },
-  { img: "assets/cakes/twenty-one-pink-heart.jpg", title: "Twenty one in pink", tag: "birthday", alt: "Pink heart cake with shimmer, piped border and a silver crown" },
-  { img: "assets/cakes/birthday-girl-heart.jpg", title: "Birthday girl", tag: "birthday", alt: "White heart cake with black piped border and gold topper" },
-  { img: "assets/cakes/blossom-23.jpg", title: "Blossom 23", tag: "birthday", alt: "Cream cake with blossom flowers, gold butterflies and a pink 23 topper" },
-  { img: "assets/cakes/caramel-drip-60th.jpg", title: "Caramel drip 60th", tag: "birthday", alt: "Cream cake with caramel drip, gold leaf, cookies and chocolates, with a gold 60th topper" },
-  { img: "assets/cakes/chocolate-drip-amaretto.jpg", title: "Chocolate drip and amaretto", tag: "birthday", alt: "Coffee-coloured cake with chocolate drip, cookies and mini amaretto bottles" },
-  { img: "assets/cakes/sprinkle-sponge-23.jpg", title: "Sprinkle sponge 23", tag: "birthday", alt: "Tall white drip cake topped with sprinkle sponge pieces and a gold 23" },
-  { img: "assets/cakes/black-and-gold-30th.jpg", title: "Black and gold 30th", tag: "birthday", alt: "Tall black buttercream cake with gold topper, gold spheres and a toy motorbike" },
-  { img: "assets/cakes/bows-for-bae.jpg", title: "Bows for bae", tag: "birthday", alt: "Cream cake with piped shells and black ribbon bows" },
-  { img: "assets/cakes/blue-butterflies-hello-22.jpg", title: "Blue butterflies, hello 22", tag: "birthday", alt: "Tall two-tier cream and blue cake with a gold crown and cascading blue butterflies" },
-  { img: "assets/cakes/black-heart-twenty-one.jpg", title: "Black heart twenty one", tag: "birthday", alt: "Black heart cake with piped border, Twenty One in white and red ribbon bows" },
-  { img: "assets/cakes/another-year-becoming-her.jpg", title: "Another year becoming her", tag: "birthday", alt: "Cream heart cake with pink and blue bows and dried flowers" },
-  { img: "assets/cakes/four-birthday-cakes.jpg", title: "Four birthday cakes", tag: "birthday", alt: "Four tall celebration cakes together with names and number toppers" },
-  { img: "assets/cakes/hello-kitty-heart.jpg", title: "Hello Kitty heart", tag: "kids", alt: "Pink heart cake with Hello Kitty, piped roses, pearls and ribbons" },
-  { img: "assets/cakes/pink-and-mint-stitch.jpg", title: "Pink and mint Stitch", tag: "kids", alt: "Tall pink and mint cake with Stitch toppers and piped roses" },
-  { img: "assets/cakes/mermaid-fourth-birthday.jpg", title: "Mermaid fourth birthday", tag: "kids", alt: "Pink ridged cake with a mermaid topper, shells and sand crumbs" },
-  { img: "assets/cakes/football-stars.jpg", title: "Football stars", tag: "kids", alt: "White and red cake with black stars and footballs" },
-  { img: "assets/cakes/mickey-first-birthday.jpg", title: "Mickey first birthday", tag: "kids", alt: "Red and cream first birthday cake with a Mickey Mouse theme" },
-  { img: "assets/cakes/peppa-third-birthday.jpg", title: "Peppa third birthday", tag: "kids", alt: "Pink marbled cake with Peppa Pig toppers, daisies and pastel spheres" },
-  { img: "assets/cakes/arsenal-birthday.jpg", title: "Arsenal birthday", tag: "kids", alt: "Red and cream football club birthday cake with gold details" },
-  { img: "assets/cakes/pink-paw-patrol-first-birthday.jpg", title: "Pink first birthday", tag: "kids", alt: "Pink and cream striped drip cake with puppy toppers for a first birthday" },
-  { img: "assets/cakes/dinosaur-roar-birthday.jpg", title: "Dinosaur roar", tag: "kids", alt: "Green and cream drip cake with dinosaurs, leaves and chocolates" },
-  { img: "assets/cakes/baby-bear-and-gold.jpg", title: "Baby bear and gold", tag: "baby", alt: "Pale yellow cake with a teddy bear, clouds, gold spheres and gold leaf" },
-  { img: "assets/cakes/pregnancy-bento-box.jpg", title: "Pregnancy announcement box", tag: "baby", alt: "Small cream cake with a funny pregnancy drawing, with matching cupcakes" },
-  { img: "assets/cakes/gender-reveal-drip.jpg", title: "Boy or girl? Gender reveal", tag: "baby", alt: "Cream cake with pink and blue drip, macarons and a Boy or Girl topper" },
-  { img: "assets/cakes/christening-blue-and-gold.jpg", title: "Blue and gold christening", tag: "celebration", alt: "Blue and cream cake with a gold cross, gold spheres and pampas" },
-  { img: "assets/cakes/friendsmas-red-bows.jpg", title: "Friendsmas red bows", tag: "celebration", alt: "Cream cake with piped shells and red ribbon bows" },
-  { img: "assets/cakes/nurse-congratulations.jpg", title: "Nursing congratulations", tag: "celebration", alt: "Cream cake with a stethoscope, plasters, hearts and Congratulations Rimsha on the board" },
-  { img: "assets/cakes/pink-petal-cupcakes.jpg", title: "Pink petal cupcakes", tag: "cupcakes", alt: "Pink and cream cupcakes with dried flowers and pearls" },
-  { img: "assets/cakes/peach-and-gold-cupcakes.jpg", title: "Peach and gold cupcakes", tag: "cupcakes", alt: "Peach, pink and cream piped cupcakes with gold pearls" },
-  { img: "assets/cakes/chocolate-and-gold-cupcakes.jpg", title: "Chocolate and gold", tag: "cupcakes", alt: "Chocolate and coffee rose cupcakes with gold pearls" },
-  { img: "assets/cakes/pink-and-cream-rose-cupcakes.jpg", title: "Pink and cream roses", tag: "cupcakes", alt: "Pink and cream rose-piped cupcakes" },
-  { img: "assets/cakes/pink-rose-cupcakes.jpg", title: "Pink rose cupcakes", tag: "cupcakes", alt: "Box of pink rose-piped cupcakes with pearls, gold leaf and Happy Birthday toppers" },
-  { img: "assets/cakes/pink-rose-cupcakes-boxes.jpg", title: "Two boxes of roses", tag: "cupcakes", alt: "Two boxes of pink rose cupcakes with gold number 3 toppers" },
-  { img: "assets/cakes/power-her-cupcakes.jpg", title: "Power Her event cupcakes", tag: "business", alt: "Pink and cream cupcakes with printed Power Her logo toppers" },
-  { img: "assets/cakes/mountain-movers-cupcakes.jpg", title: "Mountain Movers logo cupcakes", tag: "business", alt: "Cupcakes with printed Mountain Movers logo toppers" },
-  { img: "assets/cakes/games-night-cupcakes.jpg", title: "Games night cupcakes", tag: "business", alt: "Blue and cream cupcakes with printed games night logo toppers" },
-  { img: "assets/cakes/book-launch-cupcakes.jpg", title: "Book launch cupcakes", tag: "business", alt: "Vanilla cupcakes with cookie pieces, gold pearls and printed book cover toppers" }
-];
-
-// ---- Your reviews. ----
-const REVIEWS = [
-  { text: "Thank you so much for today! Everyone loved the cake and said it was so moist and yummy! Sara loved it the most. Thank you, and I will definitely be returning.", who: "Asma, birthday" },
-  { text: "Just wanted to say thank you so much for the cake! It was so perfect.", who: "Mahenoor, 24th birthday" },
-  { text: "Thank you so much for the cake! We all absolutely loved it, it was gorgeous and tasted amazing. Your sponges are always so moist and tasty! See you in a couple of months for the next cake.", who: "Nia, returning customer" },
-  { text: "Thank you so much! Both last night at the event and today on social media, I've had so many compliments. It's so beautiful, and the taste!", who: "Shamika, 22nd birthday" },
-  { text: "Thank you so much! The cake was absolutely delicious, everyone loved it!", who: "Pedro" }
-];
-
-const TAG_NAMES = { birthday: "Birthday", kids: "Kids", cupcakes: "Cupcakes", celebration: "Celebration", business: "Business", baby: "Baby shower", wedding: "Wedding", anniversary: "Anniversary" };
-const TAB_NAMES = { birthday: "Birthdays", kids: "Kids", cupcakes: "Cupcakes", celebration: "Celebrations", baby: "Baby showers", wedding: "Weddings", anniversary: "Anniversaries" };
-const $ = (s) => document.querySelector(s);
-const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); };
-
-// Menu
-const header = $("#header"), menuBtn = $("#menuBtn");
-const setMenu = (open) => { header.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
-menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
-document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
-
-// Links
-document.querySelectorAll("[data-link]").forEach((a) => {
-  const url = LINKS[a.dataset.link];
-  if (url) a.href = url;
-  else a.addEventListener("click", (e) => { e.preventDefault(); toast("This link is coming soon."); });
-});
-
-// Occasion view: tap an occasion card to see its cakes
-const grid = $("#grid");
-function showOccasion(tag) {
-  const o = OCCASIONS.find((x) => x.tag === tag);
-  const cakes = CAKES.filter((c) => c.tag === tag && c.img);
-  grid.innerHTML = "";
-  cakes.forEach((c) => {
-    const el = document.createElement("button");
-    el.className = "cake pop";
-    el.innerHTML = `<span class="pic"><img src="${c.img}" alt="${c.alt || c.title}" loading="lazy"></span><span class="cap"><b>${c.title}</b></span>`;
-    el.addEventListener("click", () => openLightbox(c));
-    grid.appendChild(el);
-  });
-  $("#occTitle").innerHTML = o.name;
-  $("#occCount").textContent = `${cakes.length} cake${cakes.length === 1 ? "" : "s"}`;
-  document.querySelectorAll(".occ").forEach((a) => a.classList.toggle("on", a.dataset.go === tag));
-  $("#occGrid").classList.add("has-pick");
-  $("#occView").hidden = false;
-  $("#occView").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-}
-$("#occClose").addEventListener("click", () => {
-  $("#occView").hidden = true;
-  $("#occGrid").classList.remove("has-pick");
-  document.querySelectorAll(".occ").forEach((a) => a.classList.remove("on"));
-  $("#occasions").scrollIntoView({ block: "start" });
-});
-
-// Lightbox
-const lb = $("#lightbox");
-function openLightbox(c) { $("#lbImg").src = c.img; $("#lbImg").alt = c.alt || c.title; $("#lbTitle").textContent = c.title; $("#lbTag").textContent = TAG_NAMES[c.tag]; lb.hidden = false; $("#lbClose").focus(); }
-const closeLb = () => { lb.hidden = true; };
-$("#lbClose").addEventListener("click", closeLb);
-lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeLb(); setMenu(false); } });
-
-// Occasion cards: tap one to see those cakes
-const arrow = '<svg class="arr"><use href="#arr"/></svg>';
-const placeholderPic = '<span class="pic"><img class="ph-mark" src="assets/brand/monogram-cream.png" alt=""></span>';
-$("#occGrid").innerHTML = OCCASIONS.filter((o) => CAKES.some((x) => x.tag === o.tag && x.img)).map((o) => {
-  const c = CAKES.find((x) => x.tag === o.tag && x.img);
-  const pic = c ? `<span class="pic"><img src="${c.img}" alt="${c.alt || c.title}" loading="lazy"></span>` : placeholderPic;
-  return `<button class="occ" data-go="${o.tag}">${pic}<span class="row"><h3>${o.name}</h3>${arrow}</span><small>${o.line}</small></button>`;
-}).join("");
-document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", () => showOccasion(a.dataset.go)));
-
-// Reviews, one at a time
-let qi = 0;
-const dots = $("#dots");
-dots.innerHTML = REVIEWS.map(() => "<i></i>").join("");
-function showQuote(i) {
-  qi = (i + REVIEWS.length) % REVIEWS.length;
-  const t = $("#quoteText"), w = $("#quoteWho");
-  t.classList.add("fade"); w.classList.add("fade");
-  setTimeout(() => { t.textContent = REVIEWS[qi].text; w.textContent = REVIEWS[qi].who; t.classList.remove("fade"); w.classList.remove("fade"); }, 250);
-  [...dots.children].forEach((d, n) => d.classList.toggle("on", n === qi));
-}
-$("#qPrev").addEventListener("click", () => showQuote(qi - 1));
-$("#qNext").addEventListener("click", () => showQuote(qi + 1));
-$("#quoteText").textContent = REVIEWS[0].text; $("#quoteWho").textContent = REVIEWS[0].who; dots.children[0].classList.add("on");
-
-// Date checker
-const dateIn = $("#eventDate");
-const today = new Date(); today.setHours(0, 0, 0, 0);
-dateIn.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const markDate = () => document.getElementById("dateWrap").classList.toggle("has-value", !!dateIn.value);
-dateIn.addEventListener("input", markDate);
-dateIn.addEventListener("change", () => {
-  markDate();
-  if (!dateIn.value) return;
-  const [y, m, d] = dateIn.value.split("-").map(Number);
-  const days = Math.round((new Date(y, m - 1, d) - today) / 86400000);
-  let title, text;
-  if (days < 0) { title = "That date has passed"; text = "Pick a date in the future."; }
-  else if (days < 14) { title = days === 0 ? "That's today!" : `${days} day${days === 1 ? "" : "s"} away`; text = "That's under 2 weeks, but don't worry. Message me and I'll do my best to fit you in."; }
-  else { title = `${Math.floor(days / 7)} weeks away`; text = "Lovely, that's plenty of time. Get in touch soon to secure your date."; }
-  $("#dateResult").innerHTML = `<b>${title}</b><p>${text}</p>`;
-});
-
-// Size guide (a rough guide only)
-const SIZES = [
-  { max: 6, name: "4 inch cake", tiers: [[84, 78]], serves: "up to 6" },
-  { max: 15, name: "6 inch cake", tiers: [[124, 86]], serves: "about 10 to 15" },
-  { max: 25, name: "8 inch cake", tiers: [[166, 94]], serves: "about 20 to 25" },
-  { max: Infinity, name: "Let's chat", tiers: [[112, 72], [166, 86]], serves: "a big crowd. We can add cupcakes or a second cake" }
-];
-const range = $("#guestRange");
-let lastSize = null;
-function setTier(el, t) {
-  el.classList.toggle("off", !t);
-  el.style.width = t ? t[0] + "px" : "0px";
-  el.style.height = t ? t[1] + "px" : "0px";
-}
-function updateSize() {
-  const n = +range.value; $("#guestNum").textContent = n === 40 ? "40+" : n;
-  const s = SIZES.find((x) => n <= x.max);
-  const two = s.tiers.length > 1;
-  setTier($("#tierTop"), two ? s.tiers[0] : null);
-  setTier($("#tierBottom"), s.tiers[s.tiers.length - 1]);
-  $("#plate").style.width = s.tiers[s.tiers.length - 1][0] + 44 + "px";
-  if (lastSize && lastSize !== s) { const st = $("#cakeStage"); st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump"); }
-  lastSize = s;
-  $("#sizeResult").innerHTML = `<b>${s.name}</b><p>Serves ${s.serves}. A rough guide only. I'll confirm the right size with you.</p>`;
-}
-range.addEventListener("input", updateSize); updateSize();
-
-// Gentle reveal for content below the first screen
-$("#year").textContent = new Date().getFullYear();
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const later = [...document.querySelectorAll(".reveal")].filter((el) => el.getBoundingClientRect().top > innerHeight);
-  document.documentElement.classList.add("reveal-ready");
-  document.querySelectorAll(".reveal").forEach((el) => { if (!later.includes(el)) el.classList.add("in"); });
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
-  later.forEach((el) => io.observe(el));
-}
-
+  // Old links like /#prices now go to their own page
+  (function () { const m = { occasions: "/cakes", prices: "/prices", plan: "/prices#plan", customers: "/reviews", faq: "/faq", enquire: "/order" }; const k = location.hash.slice(1); if (m[k]) location.replace(m[k]); })();
 </script>
-
+<script src="assets/site.js"></script>
 </body>
 </html>

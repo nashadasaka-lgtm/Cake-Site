@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reviews | Cakes by Nashada Jones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Reviews and happy customers of Cakes by Nashada Jones, London.">
+<link rel="icon" href="assets/brand/seal-brown.png">
+<meta name="theme-color" content="#4A0F1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Josefin+Sans:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 12 12"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol></svg>
+
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a href="/" aria-label="Cakes by Nashada Jones, home"><img class="banner" src="assets/brand/wordmark-cream.png" alt="Cakes by Nashada Jones"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cakes">Cakes</a>
+      <a href="/prices">Prices</a>
+      <a href="/reviews" aria-current="page">Reviews</a>
+      <a href="/faq">FAQ</a>
+      <a class="btn btn--solid" href="/order">Enquire now <svg class="arr"><use href="#arr"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-top">
+    <div class="wrap">
+      <p class="eyebrow">Reviews</p>
+      <h1>Happy <em>customers.</em></h1>
+      <p>Real celebrations and kind words from people who ordered a cake.</p>
+    </div>
+  </section>
+  <section class="section" id="customers">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Happy customers</p>
+        <h2>Cakes at the <em>party.</em></h2>
+        <p>Real celebrations with my cakes. Tag me on Instagram and you could be next!</p>
+      </div>
+      <div class="happy-grid">
+        <figure class="happy"><img src="assets/cakes/customer-jasmine-24th.jpg" alt="A happy customer at her 24th birthday dinner holding a cream cake with pink roses and butterflies" loading="lazy"><figcaption><b>Jasmine's 24th</b><span>Birthday dinner</span></figcaption></figure>
+        <figure class="happy"><img src="assets/cakes/customer-janet-25th.jpg" alt="A happy customer at her 25th birthday holding a tall blue ridged cake with pampas and a gold 25" loading="lazy"><figcaption><b>Janet's 25th</b><span>Birthday party</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section section--soft" id="reviews">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Reviews</p>
+        <h2>Kind <em>words.</em></h2>
+      </div>
+      <div class="rev-grid" id="reviewList"></div>
+    </div>
+  </section>
+  <section class="section cta" id="enquire">
+    <div class="wrap">
+      <img class="seal" src="assets/brand/seal-cream.png" alt="">
+      <h2>Let's make your <em>cake.</em></h2>
+      <p>Tell me about your celebration and I'll come back to you with ideas and a quote.</p>
+      <div class="actions">
+        <a class="btn btn--light" data-link="instagram" href="#" target="_blank" rel="noopener">Message me on Instagram <svg class="arr"><use href="#arr"/></svg></a>
+        <a class="btn btn--light" data-link="form" href="/order">Fill in the order form <svg class="arr"><use href="#arr"/></svg></a>
+      </div>
+      <p class="cta-email">Or email me at <a href="mailto:njcakeacademy@outlook.com">njcakeacademy@outlook.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="assets/brand/wordmark-cream.png" alt="Cakes by Nashada Jones">
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/cakes">Cakes</a><a href="/prices">Prices</a><a href="/reviews">Reviews</a><a href="/faq">FAQ</a><a href="/order">Enquire</a>
+    </nav>
+    <div class="foot-contact">
+      <a href="https://www.instagram.com/cakesbynashadajones" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:njcakeacademy@outlook.com">njcakeacademy@outlook.com</a>
+      <span>&copy; <span id="year">2026</span> Cakes by Nashada Jones</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Cake photo">
+  <button class="btn lightbox-close" id="lbClose">Close</button>
+  <figure><img id="lbImg" alt=""><figcaption><b id="lbTitle"></b><span id="lbTag" class="eyebrow"></span></figcaption></figure>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
