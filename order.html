@@ -288,6 +288,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <option>Cookies and cream (+&pound;3)</option>
           <option>Lemon (+&pound;3)</option>
           <option>Biscoff (+&pound;5)</option>
+          <option data-cup="1">Vanilla and cookies and cream mix, cupcakes (+&pound;5)</option>
           <option>Red velvet (+&pound;8)</option>
           <option>Not sure yet, happy to discuss</option>
         </select>
@@ -349,6 +350,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <label class="addon"><input type="checkbox" name="Add-on: Edible money notes" data-price="6.50" data-key="money" value="Yes, edible money notes (+£6.50)"><span class="ad-name">Edible money notes</span><span class="ad-price">+&pound;6.50</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Picture cut-out" data-price="6" data-key="picture" value="Yes, a picture cut-out (+£6)"><span class="ad-name">Picture cut-out</span><span class="ad-price">+&pound;6</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Edible pearls" data-price="1" data-key="pearls" value="Yes, edible pearls (+£1)"><span class="ad-name">Edible pearls</span><span class="ad-price">+&pound;1</span></label>
+          <label class="addon" data-cup="1"><input type="checkbox" name="Add-on: Cupcake sprinkles" data-price="2" data-key="sprinkles" value="Yes, sprinkles on the cupcakes (+£2)"><span class="ad-name">Cupcake sprinkles</span><span class="ad-price">+&pound;2</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cupcakes" data-price="20" data-key="cups6" data-group="cups" value="Yes, a box of 6 cupcakes (+£20)"><span class="ad-name">Box of 6 cupcakes</span><span class="ad-price">+&pound;20</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cupcakes " data-price="35" data-key="cups12" data-group="cups" value="Yes, a box of 12 cupcakes (+£35)"><span class="ad-name">Box of 12 cupcakes</span><span class="ad-price">+&pound;35</span></label>
         </div>
@@ -444,6 +446,17 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     const xn = $("#xmasPayNote"); if (xn) xn.hidden = !xm;
   }
   $("#what").addEventListener("change", xmasFlavours);
+
+  // Cupcake-only choices (the vanilla and cookies and cream mix, and sprinkles) show only when there are cupcakes
+  const mixOpt = $('#flavour option[data-cup]'), sprinkles = $('#addons label[data-cup]');
+  function cupChoices() {
+    const cups = /cupcake/i.test($("#what").value) || !!document.querySelector('#addons input[data-group="cups"]:checked');
+    if (cups && !mixOpt.parentNode) $("#flavour").insertBefore(mixOpt, [...$("#flavour").options].find((o) => /^Red velvet/.test(o.text)) || null);
+    if (!cups && mixOpt.parentNode) { if (mixOpt.selected) $("#flavour").value = ""; mixOpt.remove(); }
+    sprinkles.hidden = !cups; if (!cups) sprinkles.querySelector("input").checked = false;
+  }
+  $("#orderForm").addEventListener("change", cupChoices, true);
+  cupChoices();
   // Old Christmas links now go to the Christmas order form
   if (location.hash === "#christmas" && location.protocol.startsWith("http")) location.replace("/christmas-order");
   // Coming from the Christmas section: /order#christmas
@@ -490,7 +503,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     { k: "4\"", base: 55, w: 96, h: 70 }, { k: "6\" 2-layer", base: 75, w: 132, h: 56 }, { k: "6\" tall", base: 85, w: 132, h: 80 }, { k: "8\" 2-layer", base: 90, w: 168, h: 62 }, { k: "8\" tall", base: 100, w: 168, h: 90 },
     { k: "6\" heart", base: 75, w: 132, h: 70, heart: 1 }, { k: "8\" heart", base: 95, w: 168, h: 78, heart: 1 }, { k: "6\" themed", base: 125, w: 132, h: 80, themed: 1 }, { k: "8\" themed", base: 145, w: 168, h: 90, themed: 1 }, { k: "cupcakes", base: 35, cups: 1, label: "12 cupcakes" }, { k: "xmas6", base: 28, cups: 1, xmas: 1, label: "Christmas box of 6" }, { k: "xmas12", base: 40, cups: 1, xmas: 1, label: "Christmas box of 12" }
   ];
-  const FLAV = { "vanilla": ["#F3DFA2", 0], "chocolate": ["#5B3A29", 0], "cookies and cream": ["#3A2A24", 3, 1], "lemon": ["#F6E27A", 3], "biscoff": ["#C8894B", 5], "red velvet": ["#8E1B2A", 8] };
+  const FLAV = { "vanilla and cookies and cream mix": ["#E9D7B0", 5, 1], "vanilla": ["#F3DFA2", 0], "chocolate": ["#5B3A29", 0], "cookies and cream": ["#3A2A24", 3, 1], "lemon": ["#F6E27A", 3], "biscoff": ["#C8894B", 5], "red velvet": ["#8E1B2A", 8] };
   const COLOURS = [
     ["rose gold", "#D9A38F"], ["baby pink", "#F8D3DC"], ["hot pink", "#E85A9B"], ["baby blue", "#BFD9F2"], ["navy", "#23345C"], ["burgundy", "#6B1F2E"],
     ["lilac", "#C8B6E2"], ["lavender", "#C8B6E2"], ["purple", "#8E6CB8"], ["mint", "#BDE6D3"], ["sage", "#A9BFA0"], ["teal", "#3E9A9A"], ["green", "#6E9E6E"],
@@ -589,7 +602,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     else if (!size) { big = "Let's chat"; lines = ["We'll work out the price together."]; }
     else {
       total = size.base; lines.push(`${size.label || size.k.replace("\"", " inch")} £${size.base}`);
-      if (flav && flav[2] && !size.cups) { total += flav[2]; lines.push(`${flav[0][0].toUpperCase() + flav[0].slice(1)} +£${flav[2]}`); }
+      if (flav && flav[2] && (!size.cups || flav[0].includes("mix"))) { total += flav[2]; lines.push(`${flav[0][0].toUpperCase() + flav[0].slice(1)} +£${flav[2]}`); }
       if (acrylic && !size.cups) { total += 10; lines.push("Acrylic topper +£10"); }
       document.querySelectorAll('#addons input[data-key]:checked').forEach((i) => { total += +i.dataset.price; lines.push(`${i.parentElement.querySelector(".ad-name").textContent} +£${i.dataset.price}`); });
       if (delivery) lines.push("+ delivery, quoted separately");
