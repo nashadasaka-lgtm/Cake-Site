@@ -139,7 +139,6 @@
     return `
 <article class="inv">
   <header class="hero">
-    ${xmas ? flakes : ""}
     <div class="hero-top">
       <img src="${esc(opts.logo || "assets/brand/wordmark-cream.png")}" alt="Cakes by Nashada Jones">
       <span class="ref">Order ${esc(d.n || "")}</span>

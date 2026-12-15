@@ -1,39 +1,54 @@
 /* Your cake order: a friendly order confirmation with payment details.
-   Dark chocolate band on top (matches the website), warm cream card below for easy reading. */
+   Burgundy, cream and gold, to match the main website. */
 :root {
-  --cocoa: #2E1E19;
-  --cocoa-2: #3F2A23;
+  --cocoa: #4A0F1E;
+  --cocoa-2: #5A1526;
   --latte: #CCB395;
-  --latte-soft: #F3E9DC;
-  --cream: #FFFBF6;
-  --line: #E6D8C6;
-  --ink: #33221F;
-  --muted: #7A6255;
-  --accent: #6B4433;
+  --latte-soft: #F7ECEA;
+  --cream: #FFFBF8;
+  --line: #E8D2D0;
+  --ink: #3B0A17;
+  --muted: #7E4A52;
+  --accent: #6B1A2E;
   --done: #4E7A5A;
   --white: #FFFFFF;
-  --burgundy: #6B4433;
+  --burgundy: #6B1A2E;
   --display: "Italiana", "Didot", "Bodoni 72", Georgia, serif;
   --script: "Cormorant Garamond", Georgia, serif;
   --body: "Josefin Sans", "Futura", "Century Gothic", system-ui, sans-serif;
   color-scheme: light;
 }
 
+.inv, .inv-page {
+  --cocoa: #2A0610;
+  --cocoa-2: #3B0A17;
+  --latte: #F0D2A8;
+  --latte-soft: #5A1526;
+  --cream: #4A0F1E;
+  --line: #7E3445;
+  --ink: #FBEFE8;
+  --muted: #EBC9C4;
+  --accent: #F0D2A8;
+  --done: #A8D4AE;
+  --white: #FFFFFF;
+  --burgundy: #4A0F1E;
+  color-scheme: dark;
+}
 .inv { background: var(--cream); color: var(--ink); font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.6; max-width: 720px; margin: 0 auto; box-shadow: 0 30px 70px rgba(31,20,17,.25); border-radius: 18px; overflow: hidden; }
 .inv * { box-sizing: border-box; }
 .inv h1, .inv h2, .inv h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
 .inv p { margin: 0; }
-.inv .eyebrow { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.inv .eyebrow { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--latte); font-weight: 600; }
 
 /* Hero */
-.hero { position: relative; background: radial-gradient(ellipse at 50% 120%, #4A3128 0%, var(--cocoa) 65%); color: var(--latte-soft); padding: 26px clamp(20px, 5vw, 40px) 0; text-align: center; overflow: hidden; }
+.hero { position: relative; background: radial-gradient(ellipse at 50% 110%, #7A2236 0%, #4A0F1E 70%); color: var(--ink); padding: 26px clamp(20px, 5vw, 40px) 0; text-align: center; overflow: hidden; }
 .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .hero-top img { height: 40px; width: auto; }
 .ref { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--latte); border: 1px solid rgba(204,179,149,.4); border-radius: 999px; padding: 7px 12px 5px; white-space: nowrap; }
 .hero .conf { margin-top: 28px; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--latte); }
 .hero .hi { margin-top: 10px; font-family: var(--script); font-style: italic; font-size: clamp(2.1rem, 7vw, 2.9rem); line-height: 1.1; color: var(--white); }
 .hero .sub { margin-top: 10px; color: var(--latte); font-size: .98rem; }
-.countdown { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 18px; background: rgba(204,179,149,.14); border: 1px solid rgba(204,179,149,.35); border-radius: 999px; padding: 9px 18px 7px; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--latte-soft); }
+.countdown { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 18px; background: rgba(204,179,149,.14); border: 1px solid rgba(204,179,149,.35); border-radius: 999px; padding: 9px 18px 7px; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--latte); }
 .countdown b { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: 0; color: var(--white); }
 .flake { position: absolute; color: rgba(255,255,255,.55); font-size: 12px; pointer-events: none; }
 
@@ -42,14 +57,14 @@
 .art .candle { width: 7px; height: 24px; margin-bottom: 8px; background: repeating-linear-gradient(-45deg, var(--latte) 0 4px, var(--white) 4px 7px); border-radius: 2px; position: relative; }
 .art .candle::after { content: ""; position: absolute; left: 50%; top: -14px; width: 10px; height: 14px; margin-left: -5px; background: radial-gradient(ellipse at 50% 70%, #FFF3C4 0 30%, #F2B14C 55%, transparent 72%); border-radius: 50%; animation: flick 1.2s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 @keyframes flick { to { transform: scale(1.12, .9) rotate(3deg); } }
-.art .tier { position: relative; border-radius: 6px 6px 3px 3px; background: linear-gradient(to bottom, var(--cream) 0 58%, var(--latte) 58% 66%, var(--cream) 66%); }
+.art .tier { position: relative; border-radius: 6px 6px 3px 3px; background: linear-gradient(to bottom, #FFF8EC 0 58%, var(--latte) 58% 66%, #FFF8EC 66%); }
 .art .tier::before, .art .tier::after { content: ""; position: absolute; left: -5px; right: -5px; height: 14px; background: radial-gradient(circle at 7px 7px, var(--latte) 6px, transparent 6.5px) repeat-x; background-size: 14px 14px; }
 .art .tier::before { top: -8px; }
 .art .tier::after { bottom: -6px; }
 .art .plate { height: 12px; margin-top: 4px; background: rgba(255,255,255,.9); border-radius: 50%; }
 .cups { display: flex; gap: 14px; align-items: flex-end; }
 .cup { width: 44px; position: relative; }
-.cup i { display: block; height: 30px; width: 54px; margin: 0 -5px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: radial-gradient(circle at 40% 35%, var(--white), var(--latte-soft) 60%); }
+.cup i { display: block; height: 30px; width: 54px; margin: 0 -5px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: radial-gradient(circle at 40% 35%, var(--white), #F3E2D2 60%); }
 .cup b { display: block; height: 26px; background: repeating-linear-gradient(90deg, var(--latte) 0 5px, #B89B7B 5px 8px); clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
 @media (prefers-reduced-motion: reduce) { .art .candle::after { animation: none; } }
 
@@ -70,9 +85,9 @@
 .journey .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--cream); border: 2px solid var(--line); display: grid; place-items: center; font-size: .85rem; color: var(--muted); position: relative; z-index: 1; }
 .journey b { font-weight: 400; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; }
 .journey span { color: var(--muted); line-height: 1.35; }
-.journey li.done .dot { background: var(--done); border-color: var(--done); color: var(--white); }
+.journey li.done .dot { background: var(--done); border-color: var(--done); color: var(--burgundy); }
 .journey li.done b { color: var(--done); }
-.journey li.now .dot { background: var(--accent); border-color: var(--accent); color: var(--white); box-shadow: 0 0 0 5px rgba(107,68,51,.15); }
+.journey li.now .dot { background: var(--accent); border-color: var(--accent); color: var(--burgundy); box-shadow: 0 0 0 5px rgba(240,210,168,.2); }
 .journey li.now b { color: var(--accent); }
 
 /* Sections */
@@ -93,20 +108,20 @@
 .prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .prices td { padding: 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prices td:last-child { text-align: right; white-space: nowrap; padding-left: 16px; }
-.prices tr.total td { border-bottom: 0; padding-top: 16px; font-family: var(--display); font-size: 1.5rem; }
+.prices tr.total td { color: var(--latte); border-bottom: 0; padding-top: 16px; font-family: var(--display); font-size: 1.5rem; }
 .prices tr.sub td { color: var(--muted); font-size: .95rem; border-bottom: 0; padding: 3px 0; }
 .prices tr.sub.done td { color: var(--done); }
 
 /* Payment details */
-.bank { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 26px); display: grid; gap: 12px; }
+.bank { background: var(--cocoa-2); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 26px); display: grid; gap: 12px; }
 .bank-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .bank-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
 .bank-row div { display: grid; min-width: 0; }
 .bank-row small { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .bank-row b { font-weight: 400; font-size: 1.18rem; letter-spacing: .04em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.copy { flex: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); padding: 8px 14px; font: 400 .68rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; border-radius: 999px; transition: border-color .2s, background .2s; }
+.copy { flex: none; border: 1px solid var(--latte); background: transparent; color: var(--latte); font-weight: 600 !important; padding: 8px 14px; font: 400 .68rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; border-radius: 999px; transition: border-color .2s, background .2s; }
 .copy:hover { border-color: var(--ink); }
-.copy.ok { background: var(--done); border-color: var(--done); color: var(--white); }
+.copy.ok { background: var(--done); border-color: var(--done); color: var(--burgundy); }
 .bank .hint { font-size: .88rem; color: var(--muted); }
 .missing { color: var(--accent); font-style: italic; }
 
@@ -114,8 +129,8 @@
 .inv-foot { background: var(--cocoa); color: var(--latte); padding: 22px clamp(20px, 5vw, 40px) 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: .85rem; }
 .inv-foot img { height: 36px; width: auto; }
 .inv-foot .contact { display: grid; gap: 2px; }
-.inv-foot a { color: var(--latte-soft); text-decoration: none; overflow-wrap: anywhere; }
-.inv-foot .copy { background: transparent; color: var(--latte-soft); border-color: rgba(204,179,149,.5); }
+.inv-foot a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.inv-foot .copy { background: transparent; color: var(--ink); border-color: rgba(204,179,149,.5); }
 .inv-foot .copy:hover { border-color: var(--latte); }
 
 @media (max-width: 760px) { .inv { border-radius: 0; } }
