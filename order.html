@@ -313,20 +313,10 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       </div>
     </aside>
 
-    <fieldset>
-      <legend>Inspiration photos</legend>
-      <p class="hint" style="margin:0">Got a cake you love? Add up to 3 photos (screenshots from Instagram or Pinterest are perfect). Optional.</p>
-      <div class="inspo" id="inspo">
-        <label class="inspo-slot"><input type="file" name="Inspiration photo 1" accept="image/*" aria-label="Add inspiration photo 1"><span class="inspo-add"><b>+</b>Add photo</span></label>
-        <label class="inspo-slot"><input type="file" name="Inspiration photo 2" accept="image/*" aria-label="Add inspiration photo 2"><span class="inspo-add"><b>+</b>Add photo</span></label>
-        <label class="inspo-slot"><input type="file" name="Inspiration photo 3" accept="image/*" aria-label="Add inspiration photo 3"><span class="inspo-add"><b>+</b>Add photo</span></label>
-      </div>
-      <span class="hint">Got more? Send them to me on Instagram.</span>
-    </fieldset>
 
     <fieldset>
       <legend>The design</legend>
-      <label for="design">Design description <span class="req">*</span><textarea id="design" name="Design description" required placeholder="For example: pink with gold glitter, pretty piped borders"></textarea></label>
+      <label for="design">Design description <span class="req">*</span><textarea id="design" name="Design description" required placeholder="For example: pink with gold glitter, pretty piped borders"></textarea><span class="hint">Got inspiration photos? Send them to me on Instagram @cakesbynashadajones.</span></label>
       <label for="colours">Colour scheme <span class="req">*</span><input id="colours" name="Colour scheme" required placeholder="e.g. Pink and gold"></label>
       <div class="swatches" id="swatches" role="group" aria-label="Tap colours to add them"><span class="sw-label">Tap to add:</span></div>
       <div class="deliv-note topper-note">
@@ -376,7 +366,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       <p class="error" id="formError" hidden>Please fill in the boxes marked with a star.</p>
       <div class="fallback" id="fallback" hidden>
         <b id="fbTitle">Taking a while? Send it by email instead</b>
-        <p>Your answers are all ready. Tap the button and your email app will open with everything filled in, so you just press send. If you added photos, please attach them to the email or DM them to me.</p>
+        <p>Your answers are all ready. Tap the button and your email app will open with everything filled in, so you just press send. If you have inspiration photos, you can attach them to the email or DM them to me.</p>
         <a class="btn" id="mailBtn" href="mailto:njcakeacademy@outlook.com">Send by email</a>
         <div class="fb-row"><button type="button" class="fb-link" id="copyBtn">Copy my answers</button><a class="fb-link" href="https://www.instagram.com/cakesbynashadajones" target="_blank" rel="noopener">DM me on Instagram</a></div>
       </div>
