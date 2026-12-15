@@ -78,6 +78,7 @@
   // A little drawing of their cake, sized to the order
   function cakeArt(size) {
     const s = String(size || "").toLowerCase();
+    if (s.includes("bento")) return `<div class="bento-row"><div class="tier" style="width:78px;height:54px"></div><div class="cups">${'<div class="cup"><i></i><b></b></div>'.repeat(2)}</div></div><div class="plate" style="width:230px"></div>`;
     if (s.includes("cupcake")) return `<div class="cups">${'<div class="cup"><i></i><b></b></div>'.repeat(3)}</div><div class="plate" style="width:200px"></div>`;
     const w = s.includes("4") ? 92 : s.includes("8") ? 170 : 130;
     const h = s.includes("4") ? 64 : s.includes("8") ? 80 : 72;

@@ -128,3 +128,6 @@
   .copy, .no-print { display: none !important; }
   .hero, .next, .journey li, .inv-foot, .chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.bento-row { display: flex; align-items: flex-end; gap: 12px; }
+.bento-row .cups { margin: 0; }

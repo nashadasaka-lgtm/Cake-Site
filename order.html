@@ -69,6 +69,10 @@ label > input, label > select, label > textarea, label > .hint, .label > input, 
 .addon input { width: 18px; height: 18px; margin: 0; accent-color: var(--latte); -webkit-appearance: auto; appearance: auto; flex: 0 0 auto !important; }
 .addon .ad-name { flex: 1 1 auto; }
 .addon .ad-price { color: var(--latte); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.addon--qty { grid-column: 1 / -1; flex-wrap: wrap !important; }
+.addon .ad-name small { display: block; font-size: .78rem; color: var(--muted); }
+.addon .qty { flex: 1 0 100% !important; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; font-size: .88rem; color: var(--muted); }
+.addon .qty input { width: 84px !important; flex: 0 0 auto; padding: 8px 10px; text-align: center; }
 .addon:has(input:checked) { border-color: var(--latte); background: rgba(204,179,149,.1); }
 .deco { position: absolute; pointer-events: none; }
 .deco.bow { width: 26px; height: 16px; }
@@ -272,6 +276,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <option>6" themed (serves 10 to 15), from &pound;125</option>
           <option>8" themed (serves 20 to 25), from &pound;145</option>
           <option>Box of 12 cupcakes, from &pound;35</option>
+          <option>Bento box: a bento cake and 5 cupcakes, from &pound;65</option>
           <optgroup label="Christmas collection" id="xmasGroup">
             <option>Christmas cupcakes, box of 6, &pound;28</option>
             <option>Christmas cupcakes, box of 12, &pound;40</option>
@@ -351,6 +356,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           <label class="addon"><input type="checkbox" name="Add-on: Picture cut-out" data-price="6" data-key="picture" value="Yes, a picture cut-out (+£6)"><span class="ad-name">Picture cut-out</span><span class="ad-price">+&pound;6</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Edible pearls" data-price="1" data-key="pearls" value="Yes, edible pearls (+£1)"><span class="ad-name">Edible pearls</span><span class="ad-price">+&pound;1</span></label>
           <label class="addon" data-cup="1"><input type="checkbox" name="Add-on: Cupcake sprinkles" data-price="2" data-key="sprinkles" value="Yes, sprinkles on the cupcakes (+£2)"><span class="ad-name">Cupcake sprinkles</span><span class="ad-price">+&pound;2</span></label>
+          <label class="addon addon--qty" data-cup="1"><input type="checkbox" name="Add-on: Cupcake toppers" data-price="0" data-each="1.50" data-key="ctoppers" value="Yes, cupcake toppers (£1.50 each)"><span class="ad-name">Cupcake toppers <small>&pound;1.50 each</small></span><span class="ad-price" id="ctPrice">+&pound;1.50</span><span class="qty" hidden>How many? <input type="number" id="ctQty" name="Cupcake toppers, how many" min="1" max="60" inputmode="numeric" value=""></span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cupcakes" data-price="20" data-key="cups6" data-group="cups" value="Yes, a box of 6 cupcakes (+£20)"><span class="ad-name">Box of 6 cupcakes</span><span class="ad-price">+&pound;20</span></label>
           <label class="addon"><input type="checkbox" name="Add-on: Cupcakes " data-price="35" data-key="cups12" data-group="cups" value="Yes, a box of 12 cupcakes (+£35)"><span class="ad-name">Box of 12 cupcakes</span><span class="ad-price">+&pound;35</span></label>
         </div>
@@ -448,13 +454,28 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
   $("#what").addEventListener("change", xmasFlavours);
 
   // Cupcake-only choices (the vanilla and cookies and cream mix, and sprinkles) show only when there are cupcakes
-  const mixOpt = $('#flavour option[data-cup]'), sprinkles = $('#addons label[data-cup]');
+  const mixOpt = $('#flavour option[data-cup]'), cupLabels = [...document.querySelectorAll('#addons label[data-cup]')];
   function cupChoices() {
     const cups = /cupcake/i.test($("#what").value) || !!document.querySelector('#addons input[data-group="cups"]:checked');
     if (cups && !mixOpt.parentNode) $("#flavour").insertBefore(mixOpt, [...$("#flavour").options].find((o) => /^Red velvet/.test(o.text)) || null);
     if (!cups && mixOpt.parentNode) { if (mixOpt.selected) $("#flavour").value = ""; mixOpt.remove(); }
-    sprinkles.hidden = !cups; if (!cups) sprinkles.querySelector("input").checked = false;
+    cupLabels.forEach((l) => { l.hidden = !cups; if (!cups) l.querySelector('input[type="checkbox"]').checked = false; });
+    toppersQty();
   }
+  // Cupcake toppers: £1.50 each, with a "how many" box
+  const ct = $('input[data-key="ctoppers"]'), ctQty = $("#ctQty");
+  function cupCount() { const w = $("#what").value; if (/bento/i.test(w)) return 5; if (/cupcake/i.test(w)) return 12;
+    const a = document.querySelector('#addons input[data-group="cups"]:checked'); return a ? (a.dataset.key === "cups6" ? 6 : 12) : 12; }
+  function toppersQty() {
+    ctQty.closest(".qty").hidden = !ct.checked; ctQty.disabled = !ct.checked; ctQty.required = ct.checked;
+    if (ct.checked && !ctQty.value) ctQty.value = cupCount();
+    const n = Math.max(0, Math.min(60, parseInt(ctQty.value, 10) || 0)), p = Math.round(n * 1.5 * 100) / 100;
+    ct.dataset.price = ct.checked ? p : 0;
+    $("#ctPrice").textContent = ct.checked && n ? `+£${Number.isInteger(p) ? p : p.toFixed(2)}` : "+£1.50";
+    ct.value = ct.checked ? `Yes, ${n} cupcake topper${n === 1 ? "" : "s"} at £1.50 each (+£${Number.isInteger(p) ? p : p.toFixed(2)})` : "Yes, cupcake toppers (£1.50 each)";
+  }
+  ctQty.closest(".qty").addEventListener("click", (e) => { if (e.target !== ctQty) { e.preventDefault(); ctQty.focus(); } });
+  $("#orderForm").addEventListener("input", toppersQty, true);
   $("#orderForm").addEventListener("change", cupChoices, true);
   cupChoices();
   // Old Christmas links now go to the Christmas order form
@@ -501,7 +522,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
   // ================= Live cake preview + price guide =================
   const SIZE = [
     { k: "4\"", base: 55, w: 96, h: 70 }, { k: "6\" 2-layer", base: 75, w: 132, h: 56 }, { k: "6\" tall", base: 85, w: 132, h: 80 }, { k: "8\" 2-layer", base: 90, w: 168, h: 62 }, { k: "8\" tall", base: 100, w: 168, h: 90 },
-    { k: "6\" heart", base: 75, w: 132, h: 70, heart: 1 }, { k: "8\" heart", base: 95, w: 168, h: 78, heart: 1 }, { k: "6\" themed", base: 125, w: 132, h: 80, themed: 1 }, { k: "8\" themed", base: 145, w: 168, h: 90, themed: 1 }, { k: "cupcakes", base: 35, cups: 1, label: "12 cupcakes" }, { k: "xmas6", base: 28, cups: 1, xmas: 1, label: "Christmas box of 6" }, { k: "xmas12", base: 40, cups: 1, xmas: 1, label: "Christmas box of 12" }
+    { k: "6\" heart", base: 75, w: 132, h: 70, heart: 1 }, { k: "8\" heart", base: 95, w: 168, h: 78, heart: 1 }, { k: "6\" themed", base: 125, w: 132, h: 80, themed: 1 }, { k: "8\" themed", base: 145, w: 168, h: 90, themed: 1 }, { k: "cupcakes", base: 35, cups: 1, label: "12 cupcakes" }, { k: "bento", base: 65, w: 84, h: 54, bento: 1, label: "Bento box with 5 cupcakes" }, { k: "xmas6", base: 28, cups: 1, xmas: 1, label: "Christmas box of 6" }, { k: "xmas12", base: 40, cups: 1, xmas: 1, label: "Christmas box of 12" }
   ];
   const FLAV = { "vanilla and cookies and cream mix": ["#E9D7B0", 5, 1], "vanilla": ["#F3DFA2", 0], "chocolate": ["#5B3A29", 0], "cookies and cream": ["#3A2A24", 3, 1], "lemon": ["#F6E27A", 3], "biscoff": ["#C8894B", 5], "red velvet": ["#8E1B2A", 8] };
   const COLOURS = [
@@ -517,7 +538,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     for (const [name, hex] of COLOURS) { const i = t.indexOf(name); if (i >= 0) { out.push([i, hex]); t = t.slice(0, i) + " ".repeat(name.length) + t.slice(i + name.length); } }
     return out.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   };
-  const pickSize = (v) => { v = (v || "").toLowerCase(); if (v.includes("christmas")) return SIZE.find((s) => s.k === (v.includes("12") ? "xmas12" : "xmas6")); if (v.includes("cupcake")) return SIZE.find((s) => s.k === "cupcakes"); return SIZE.find((s) => s.k !== "cupcakes" && v.startsWith(s.k.toLowerCase()) ) || (v.startsWith("4") ? SIZE[0] : null); };
+  const pickSize = (v) => { v = (v || "").toLowerCase(); if (v.includes("christmas")) return SIZE.find((s) => s.k === (v.includes("12") ? "xmas12" : "xmas6")); if (v.includes("bento")) return SIZE.find((s) => s.k === "bento"); if (v.includes("cupcake")) return SIZE.find((s) => s.k === "cupcakes"); return SIZE.find((s) => s.k !== "cupcakes" && v.startsWith(s.k.toLowerCase()) ) || (v.startsWith("4") ? SIZE[0] : null); };
   const pickFlav = (v) => { v = (v || "").toLowerCase(); const k = Object.keys(FLAV).find((f) => v.startsWith(f)); return k ? [k, ...FLAV[k]] : null; };
   const escapeHtml = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let lastPrice = null, lastShape = "";
@@ -554,8 +575,8 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
     return out.join("");
   }
 
-  function sideCups(cols, ac) {
-    const k = addonKeys(), n = k.includes("cups12") ? 5 : k.includes("cups6") ? 3 : 0;
+  function sideCups(cols, ac, s) {
+    const k = addonKeys(), n = (s && s.bento) || k.includes("cups12") ? 5 : k.includes("cups6") ? 3 : 0;
     if (!n) return "";
     let h = ""; for (let i = 0; i < n; i++) { const c = cols[i % Math.max(cols.length, 1)] || "#FFF8EC"; h += `<div class="cup side-cup" style="--bc:${c};--ac:${ac}"><span class="swirl"></span><span class="case"></span></div>`; }
     return `<div class="side-cups">${h}</div>`;
@@ -587,7 +608,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
           ${s.heart ? `<svg class="heartmark" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84 C20 62 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 62 50 84 Z"/></svg>` : ""}
           <span class="deco-layer">${decorations(s, cols)}</span>
         </div>
-        <div class="plate" style="width:${s.w + 48}px"></div>${sideCups(cols, ac)}`;
+        <div class="plate" style="width:${s.w + 48}px"></div>${sideCups(cols, ac, s)}`;
     }
     const shape = (size ? size.k : "") + "|" + (flav ? flav[0] : "") + "|" + acrylic + "|" + addonKeys().join(",");
     wrap.innerHTML = html;
@@ -604,7 +625,7 @@ footer { background: var(--deep); color: var(--latte); padding-block: 30px calc(
       total = size.base; lines.push(`${size.label || size.k.replace("\"", " inch")} £${size.base}`);
       if (flav && flav[2] && (!size.cups || flav[0].includes("mix"))) { total += flav[2]; lines.push(`${flav[0][0].toUpperCase() + flav[0].slice(1)} +£${flav[2]}`); }
       if (acrylic && !size.cups) { total += 10; lines.push("Acrylic topper +£10"); }
-      document.querySelectorAll('#addons input[data-key]:checked').forEach((i) => { total += +i.dataset.price; lines.push(`${i.parentElement.querySelector(".ad-name").textContent} +£${i.dataset.price}`); });
+      document.querySelectorAll('#addons input[data-key]:checked').forEach((i) => { total += +i.dataset.price; lines.push(i.dataset.key === "ctoppers" ? `${ctQty.value || 0} cupcake toppers +£${(+i.dataset.price).toFixed(2).replace(/\.00$/, "")}` : `${i.parentElement.querySelector(".ad-name").textContent} +£${i.dataset.price}`); });
       if (delivery) lines.push("+ delivery, quoted separately");
       total = Math.round(total * 100) / 100; const tt = Number.isInteger(total) ? total : total.toFixed(2);
       big = `<small>from</small>£${tt}`;
